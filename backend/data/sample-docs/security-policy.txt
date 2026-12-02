@@ -1,0 +1,109 @@
+# Fennec Labs IT and Security Policy
+
+## About this policy
+
+This policy explains how to keep Fennec Labs systems, devices and data safe. It applies to all employees, contractors and interns. It covers every company device, and any personal device you use to access company data.
+
+The Security Team owns this policy. Breaking it can lead to disciplinary action. If you are not sure whether something is allowed, ask in #it-help before you do it.
+
+Owner: Security Team
+Last updated: 20 October 2026
+
+## Passwords
+
+- Use a password of at least 14 characters for every company account. A passphrase of four or more random words is easy to remember and hard to guess.
+- Use a different password for every account. Never reuse a work password anywhere else.
+- Store all work passwords in the company password manager, which you install from the Self Service app on your first day.
+- Never share a password with anyone, including IT. IT will never ask for your password.
+- You don't have to change your password on a schedule. Change it straight away if you think someone else might know it.
+
+Your single sign-on (SSO) account locks for 15 minutes after 5 failed sign-in attempts. To unlock it sooner, ask in #it-help.
+
+## Two-factor authentication
+
+Two-factor authentication (2FA) is required on every company account, including SSO, email, Slack, GitHub and cloud consoles.
+
+Approved 2FA methods:
+- An authenticator app on your phone, using push approval or a 6-digit code.
+- A hardware security key.
+
+Codes sent by SMS or email are not allowed, because they are easier to steal.
+
+Engineers, and anyone with access to production systems or customer data, must use a hardware security key. IT provides two keys: one for everyday use and a backup to keep somewhere safe at home.
+
+If you lose your 2FA device, contact IT in #it-help from another device. Before IT resets your 2FA, they will verify your identity on a video call with your manager present.
+
+## Devices
+
+- Use your company laptop for company work. Light personal use, such as reading the news, is fine, but don't let anyone else use your laptop.
+- Full-disk encryption is turned on when your laptop arrives. Never turn it off.
+- Your screen locks automatically after 5 minutes of inactivity. Lock it yourself whenever you step away.
+- Install operating system and security updates within 7 days of release, and critical updates within 48 hours. After the deadline, your laptop restarts itself to install them.
+- Only install software from the Self Service app. To request anything else, open an IT ticket in Fennec Hub.
+- Never plug in a USB stick or other device that you found or that a stranger gave you.
+
+You can use Slack and email on a personal phone only if the phone is enrolled in company device management and protected by a 6-digit PIN or biometrics.
+
+## Working outside the office
+
+- Turn on the company VPN whenever you use public or shared Wi-Fi, such as in coffee shops, airports and hotels.
+- Use a privacy screen filter when you work in public places. IT provides one on request.
+- Never leave your laptop unattended in a car or a public place.
+- Tell IT at least 1 week before you take your laptop to another country. Some countries restrict encryption software or carry out extra checks at the border.
+
+## Lost or stolen devices
+
+Report a lost or stolen laptop, phone or security key to IT within 1 hour of noticing it is missing. Post in #it-help or call the 24/7 IT hotline on +1-555-0100.
+
+After you report it:
+1. IT remotely locks and wipes the device.
+2. Change your SSO password from another device.
+3. If the device was stolen, report the theft to the local police and send the police reference number to IT within 48 hours.
+4. IT ships you a replacement laptop within 2 working days.
+
+Reporting quickly matters most. You will not be charged for a lost device that was reported on time.
+
+## Phishing and suspicious messages
+
+Phishing messages try to trick you into clicking a link, opening an attachment or sharing your password. Common signs are urgent requests, unexpected invoices and sender addresses that look almost right.
+
+If a message looks suspicious:
+- Don't click any links or open any attachments.
+- Use the Report phishing button in your email client, or forward the message to phishing@fenneclabs.example.
+
+If you have already clicked a link or entered your password, change your password straight away and post in #security-incidents. Nobody gets in trouble for reporting a mistake, and fast reports limit the damage.
+
+The Security Team sends simulated phishing emails every quarter. If you click one, you will be asked to complete a short refresher course.
+
+## Data classification
+
+All company information falls into one of four levels:
+
+- Public: information we have published, such as our website and help center. There are no restrictions.
+- Internal: information for employees and contractors only, such as announcements, org charts and this policy. Don't share it outside the company.
+- Confidential: contracts, financial results, product roadmaps, source code and employee records. Share it only with people who need it for their work, and never store it on personal devices.
+- Restricted: customer data (board contents, attachments and personal details), passwords, API keys and security reports. Access it only through approved tools that log access. Never download it to a laptop or personal device, and never send it by email or in Slack direct messages.
+
+Rules for AI tools:
+- Use public AI chatbots only with Public information.
+- The company-approved AI assistant, listed in Fennec Hub, may be used with Internal and Confidential information.
+- Never put Restricted information, including customer data, into any AI tool.
+
+## Handling customer data
+
+- Open a customer's workspace only to resolve a specific support ticket or incident. Enter the ticket number in the admin console each time you open a workspace. All access is logged and reviewed weekly.
+- Use the admin console's read-only "view as support" mode. Changing a customer's data requires the customer's written permission in the ticket.
+- Copy only the customer data you need into a ticket, and remove personal details from screenshots before you attach them.
+- Forward requests to delete or access a customer's personal data to privacy@fenneclabs.example within 1 working day. We complete deletion requests within 30 days.
+
+## Reporting a security incident
+
+A security incident is anything that could put company or customer data at risk. Examples include malware on your laptop, a lost device, customer data sent to the wrong person, suspicious sign-in alerts, and passwords or API keys posted somewhere public.
+
+Report an incident within 1 hour by posting in #security-incidents or emailing security@fenneclabs.example. Outside working hours, call the IT hotline on +1-555-0100. The Security on-call engineer responds within 15 minutes, 24 hours a day.
+
+Don't try to investigate an incident yourself, and don't delete anything that might be evidence.
+
+## Leaving the company
+
+Your access to all company systems ends at the end of your last working day. Return your laptop, security keys and any other equipment within 5 working days of your last day, using the prepaid box IT sends you. Don't keep copies of any company data.

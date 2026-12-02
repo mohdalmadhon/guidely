@@ -1,0 +1,103 @@
+# Fennec Boards Troubleshooting Guide
+
+## Before you start
+
+Many problems can be fixed with a few quick checks:
+
+1. Check status.fenneclabs.example to see whether there is an ongoing incident or scheduled maintenance.
+2. Make sure your app is up to date. Desktop apps update automatically when you restart them. Mobile apps update through the App Store or Google Play.
+3. Check your internet connection.
+4. Try the same action in the web app at app.fenneclabs.example. If it works there, the problem is with your desktop or mobile app.
+
+Fennec Boards supports the latest two versions of Chrome, Edge, Firefox and Safari.
+
+## Can't log in
+
+Forgotten password: Select "Forgot password" on the sign-in page and enter your email address. The reset link is valid for 1 hour. If the email doesn't arrive within 10 minutes, check your spam folder.
+
+Account locked: After 10 failed sign-in attempts, your account is locked for 30 minutes. Wait 30 minutes and try again, or reset your password to unlock it straight away.
+
+Signing in with SSO: If your workspace uses single sign-on, select "Continue with SSO" instead of entering a password. Your company's identity provider manages your password, so Fennec Labs support can't reset it. Contact your workspace admin or your company's IT team.
+
+"This account doesn't exist": Check that you are using the email address you signed up with. If you were invited to a workspace, accept the invitation email first.
+
+## Two-factor authentication problems
+
+Code not accepted: Authenticator codes depend on your phone's clock. Make sure your phone sets its date and time automatically, then try a new code.
+
+Lost phone: When you turned on 2FA, you received 10 one-time backup codes. Enter one of them instead of a 2FA code, then set up 2FA again on your new phone under Settings > Account > Security. Each backup code works only once.
+
+No phone and no backup codes: Contact support from the email address on your account. For your security, we verify your identity before removing 2FA, which takes up to 2 business days.
+
+2FA required by your admin: If your workspace admin requires 2FA, you can't turn it off. You will be asked to set it up the next time you sign in.
+
+## Sync problems
+
+The sync icon in the top bar shows your sync status:
+- Green: all changes are saved and synced.
+- Yellow: changes are syncing.
+- Red: you are offline, or syncing failed.
+
+Changes made offline: The desktop and mobile apps save offline changes on your device and sync them automatically when you reconnect. Keep the app open until the sync icon turns green.
+
+Changes not showing on another device: On desktop, press Ctrl+Shift+R (Cmd+Shift+R on macOS) to force a sync. On mobile, pull down on the board to refresh.
+
+Editing conflicts: If two people change the same card while offline, the most recent change is kept. The other version is saved in the card's version history, so nothing is lost. Open the card and select History to restore it. How far back the history goes depends on your plan.
+
+Clearing the local cache: As a last resort, go to Settings > Advanced > Clear local cache and restart the app. Any changes that haven't synced yet will be lost, so check that the sync icon is green first if you can.
+
+## Notifications not arriving
+
+- Check your notification settings under Settings > Notifications.
+- On mobile, make sure notifications for Fennec Boards are allowed in your phone's settings.
+- Check whether Do Not Disturb hours are turned on under Settings > Notifications > Schedule.
+- Email notifications are grouped and sent every 15 minutes, so they don't arrive instantly.
+- If emails are missing, check your spam folder and add notifications@fenneclabs.example to your contacts.
+
+## Attachments and uploads
+
+File size limits:
+- Free plan: up to 10 MB per file.
+- Team, Business and Enterprise plans: up to 250 MB per file.
+
+Storage limits per workspace are 100 MB on Free, 100 GB on Team and 1 TB on Business. Enterprise storage is set in the contract. When a workspace reaches its storage limit, nobody can upload more files until you delete some or upgrade.
+
+For security, you can't upload program files such as .exe, .msi, .bat and .sh files.
+
+Upload stuck at 99%: Every file is scanned for viruses after upload, which can take up to 2 minutes for large files. If the upload still hasn't finished after 2 minutes, try again in the web app.
+
+## Error codes
+
+- FB-101 Session expired: Sign in again. Sessions expire after 30 days of inactivity.
+- FB-204 Board not found: The board was deleted, or you no longer have access to it. Ask a board admin to check your access. Deleted boards stay in Trash for 30 days, and admins can restore them from there.
+- FB-309 Storage limit reached: Your workspace has used all of its storage. Delete files you no longer need, or upgrade your plan.
+- FB-402 Payment required: Your workspace is read-only because a payment failed. A billing admin needs to update the payment method under Settings > Billing.
+- FB-429 Too many requests: Your API token has gone over the limit of 100 requests per minute. Wait 60 seconds before retrying, and check the Retry-After header in the response.
+- FB-500 Server error: Something went wrong on our side. Check the status page and try again in a few minutes. If the error continues, contact support and include the request ID shown with the error.
+- FB-503 Maintenance: Fennec Boards is down for scheduled maintenance. Maintenance takes place on the first Sunday of each month from 02:00 to 04:00 UTC and is announced on the status page 7 days in advance.
+
+## Slow performance
+
+- Boards with more than 2,000 cards can become slow. Archive finished cards to keep boards fast.
+- On older computers, turn on Settings > Appearance > Reduce motion to switch off animations.
+- In the web app, close other browser tabs and check that you are using a supported browser.
+
+## Integrations not working
+
+- Slack or Microsoft Teams messages have stopped: An admin needs to reconnect the integration under Settings > Integrations. Integrations disconnect automatically if they haven't been used for 90 days.
+- GitHub won't connect: The person connecting it must be an owner of the GitHub organization, or have permission to install apps there.
+- Zapier actions fail with FB-429: Your Zaps are making too many API requests. Add a delay step or make them run less often.
+- Integrations are available on the Team plan and above. If your workspace moves to the Free plan, integrations are paused until you upgrade.
+
+## When to contact support
+
+If these steps don't solve your problem, email support@fenneclabs.example. On the Team plan and above, you can also use the in-app chat under Help > Contact support.
+
+To help us solve your problem faster, include:
+- Your workspace URL.
+- The error code and request ID, if you saw one.
+- The steps that lead to the problem.
+- Screenshots or a short screen recording.
+- Your diagnostics, copied from Help > About > Copy diagnostics.
+
+How quickly we reply depends on your plan. See "Contacting support" in the Customer FAQ.

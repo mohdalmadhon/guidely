@@ -1,0 +1,1 @@
+DOCS_DIR = "./backend/data/sample-docs"

@@ -1,0 +1,94 @@
+# Fennec Labs People Policy: Working Hours, Remote Work and Time Off
+
+## About this policy
+
+This policy explains how working hours, remote work and time off work at Fennec Labs. It applies to all full-time and part-time employees. Part-time employees receive leave on a pro-rata basis, based on the hours in their contract. Contractors and agency workers are covered by their own contracts, not by this policy.
+
+The People Team owns this policy and reviews it every year. If local employment law gives you more than this policy does, the law applies.
+
+Owner: People Team
+Last updated: 3 November 2026
+
+## Working hours
+
+A full-time working week at Fennec Labs is 40 hours. You choose when you work, as long as you are available during core hours, which are 10:00 to 15:00 in your local time zone. Core hours are when teams schedule meetings and expect quick replies. Outside core hours, plan your day in whatever way works for you and your team.
+
+Agree any regular change to your schedule, such as starting late on certain days, with your manager.
+
+Overtime must be approved by your manager before you work it. Approved overtime earns time off in lieu (TOIL) at one hour off for every extra hour worked. TOIL must be used within 3 months of the date you earned it, or it expires. Book TOIL in Fennec Hub the same way you book annual leave. We do not pay for overtime unless local law requires it.
+
+## Remote and hybrid work
+
+Most roles at Fennec Labs are hybrid. Hybrid employees work from the office at least 2 days a week, and each team chooses its own office days. Fully remote roles are listed as "remote" in the employment contract.
+
+You can work from a country other than the one you are employed in for up to 20 working days per calendar year. You need approval from both your manager and the People Team at least 2 weeks before you travel, because working abroad can have tax and legal consequences. Also tell IT before you take your laptop to another country, as the Security Policy explains.
+
+Every employee gets a one-time home office allowance of $300 for items such as a desk, chair or monitor. Claim it through Expenses in Fennec Hub within your first 90 days, and attach your receipts. Fully remote employees also receive a $30 monthly internet stipend, paid automatically with their salary.
+
+IT gives every employee a company laptop. The New Employee Onboarding Guide explains when it arrives and how to set it up. Your laptop is for your use only, so don't let family members or friends use it, and follow the Security Policy wherever you work.
+
+## Annual leave
+
+Full-time employees get 25 working days of paid annual leave per calendar year, plus public holidays. Leave builds up monthly, at a little over 2 days per month. If you join partway through the year, your allowance for that first year is calculated from your start date.
+
+You must take at least 10 days of annual leave each year, including one block of at least 5 working days in a row. Regular breaks matter, and managers will check in with anyone who isn't taking time off.
+
+You can carry up to 5 unused days into the next year. Carried-over days must be used by 31 March, or they expire. Unused leave is not paid out, except for leave you have built up but not taken when you leave Fennec Labs.
+
+How much notice to give:
+- For 1 or 2 days off, request at least 2 working days in advance.
+- For 3 or more days in a row, request at least 2 weeks in advance.
+
+Your manager will approve or decline your request within 3 working days.
+
+## Sick leave
+
+You get 10 days of paid sick leave per calendar year, at full pay.
+
+If you are too ill to work, tell your manager before 10:00 local time on your first day of absence, by Slack message or phone call. When you are back, record the absence in Fennec Hub.
+
+For an absence longer than 2 working days in a row, you need a medical certificate. Upload it in Fennec Hub when you record the absence.
+
+If you get sick during annual leave and have a medical certificate, the sick days are added back to your annual leave balance.
+
+If you need more than 10 days of sick leave in a year, the People Team will contact you to discuss extended sick leave. These cases are handled individually.
+
+## Parental leave
+
+Employees become eligible for parental leave after 6 months with Fennec Labs. Adoption is treated the same as birth.
+
+- Primary caregivers get 16 weeks of leave at full pay.
+- Secondary caregivers get 4 weeks of leave at full pay. You can take it in up to 2 blocks, and it must be used within 12 months of the birth or adoption.
+
+Tell the People Team at least 8 weeks before you plan to start your leave, so you and your manager can plan cover.
+
+When you return, you can work 4 days a week at full pay for your first 4 weeks back. Agree on which days with your manager.
+
+## Public holidays
+
+You get the official public holidays of the country you are employed in. The People Team publishes the next year's holiday calendar in Fennec Hub every December.
+
+If your role requires you to work on a public holiday, for example when you are on call for Support, you get a replacement day off. Take it within 2 months of the holiday.
+
+## Other types of leave
+
+- Bereavement leave: up to 5 paid days when a partner, child, parent or sibling dies, and up to 2 paid days for other relatives.
+- Volunteering leave: 2 paid days per year to volunteer for a registered charity.
+- Study leave: up to 5 paid days per year to sit exams for courses your manager has approved.
+- Civic duties: paid time off for jury service or other legal duties, as required by local law.
+- Unpaid leave: up to 3 months. Request it at least 1 month in advance. It needs approval from both your manager and the People Team.
+
+## How to request time off
+
+1. Open Fennec Hub and go to Time Off > New request.
+2. Choose the type of leave, such as annual leave, TOIL or study leave.
+3. Pick your dates. You can request half days.
+4. For 3 or more days away, add a handover note that names who will cover your work.
+5. Submit the request. Your manager gets a notification.
+6. Once the request is approved, it is added to your team calendar automatically. Before you leave, set your Slack status and turn on an email auto-reply.
+
+Sick leave works differently. Tell your manager on the day, then record the absence in Fennec Hub when you are back, choosing "Sick leave" as the type.
+
+## Questions
+
+Ask the People Team in the #ask-people Slack channel or email people@fenneclabs.example. The People Team replies within 2 working days.
