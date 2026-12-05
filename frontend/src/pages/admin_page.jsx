@@ -1,0 +1,285 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  deleteDocument,
+  getDocument,
+  listDocuments,
+  reindex,
+  restoreDocument,
+  saveDocument,
+  uploadDocuments,
+} from "../api/documents";
+import "../styles/admin.css";
+
+const BANDS = ["#7a2e36", "#3a4a72", "#3a5a48", "#94703a", "#563a72", "#6a5a46", "#2f5a5a", "#8a4a2a"];
+
+function bandFor(name) {
+  let hash = 0;
+  for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return BANDS[hash % BANDS.length];
+}
+
+function formatSize(bytes) {
+  return bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`;
+}
+
+function formatDate(iso) {
+  if (!iso) return "never";
+  return new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+}
+
+export function AdminPage() {
+  const [docs, setDocs] = useState([]);
+  const [filter, setFilter] = useState("");
+  const [dragging, setDragging] = useState(false);
+  const [toast, setToast] = useState(null);
+  const [editing, setEditing] = useState(null);
+  const [draft, setDraft] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [indexing, setIndexing] = useState(false);
+  const [lastIndex, setLastIndex] = useState(null);
+  const fileInput = useRef(null);
+  const dialog = useRef(null);
+  const toastTimer = useRef(null);
+
+  const refresh = async () => setDocs(await listDocuments());
+
+  useEffect(() => {
+    refresh();
+    return () => clearTimeout(toastTimer.current);
+  }, []);
+
+  const showToast = (message, kind = "info", action = null) => {
+    clearTimeout(toastTimer.current);
+    setToast({ message, kind, action });
+    toastTimer.current = setTimeout(() => setToast(null), action ? 7000 : 5000);
+  };
+
+  const addFiles = async (fileList) => {
+    const files = Array.from(fileList);
+    if (!files.length) return;
+    try {
+      const { added, replaced, rejected } = await uploadDocuments(files);
+      await refresh();
+      const parts = [];
+      if (added.length) parts.push(`Added ${added.join(", ")}.`);
+      if (replaced.length) parts.push(`Replaced ${replaced.join(", ")}.`);
+      if (added.length || replaced.length) parts.push("Re-index so answers can use them.");
+      rejected.forEach((r) => parts.push(`Skipped ${r.name}: ${r.reason}.`));
+      showToast(parts.join(" "), rejected.length && !added.length && !replaced.length ? "error" : "info");
+    } catch (error) {
+      showToast(error.message, "error");
+    }
+  };
+
+  const openEditor = async (name) => {
+    try {
+      const doc = await getDocument(name);
+      setEditing(doc);
+      setDraft(doc.content);
+      dialog.current?.showModal();
+    } catch (error) {
+      showToast(error.message, "error");
+    }
+  };
+
+  const closeEditor = () => {
+    dialog.current?.close();
+    setEditing(null);
+  };
+
+  const saveEdits = async (event) => {
+    event.preventDefault();
+    setSaving(true);
+    try {
+      await saveDocument(editing.name, draft);
+      await refresh();
+      showToast(`Saved ${editing.name}. Re-index so answers use the new text.`);
+      closeEditor();
+    } catch (error) {
+      showToast(error.message, "error");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const remove = async (name) => {
+    const removed = await deleteDocument(name);
+    await refresh();
+    if (!removed) return;
+    showToast(`Removed ${name}.`, "info", {
+      label: "Undo",
+      run: async () => {
+        await restoreDocument(removed);
+        await refresh();
+        showToast(`${name} is back on the shelves.`);
+      },
+    });
+  };
+
+  const runReindex = async () => {
+    setIndexing(true);
+    try {
+      const report = await reindex();
+      setLastIndex(report.at);
+      await refresh();
+      showToast(
+        `Re-indexed ${report.sections} sections in ${report.seconds.toFixed(1)} s. ${report.reindexed} changed, ${report.skipped} unchanged and skipped.`,
+      );
+    } catch (error) {
+      showToast(error.message, "error");
+    } finally {
+      setIndexing(false);
+    }
+  };
+
+  const shown = docs.filter((d) => d.name.toLowerCase().includes(filter.trim().toLowerCase()));
+  const pending = docs.filter((d) => !d.indexed).length;
+  const sections = docs.reduce((sum, d) => sum + d.sections, 0);
+
+  return (
+    <main id="admin" className="admin-page">
+      <div className="admin-inner">
+        <header className="admin-head">
+          <div>
+            <h1>The shelves</h1>
+            <p className="admin-ledger">
+              {docs.length} {docs.length === 1 ? "document" : "documents"}, {sections} sections.{" "}
+              {pending > 0
+                ? `${pending} waiting to be re-indexed.`
+                : `Everything is indexed${lastIndex ? `, last at ${formatDate(lastIndex)}` : ""}.`}
+            </p>
+          </div>
+          <div className="admin-actions">
+            <button className="admin-btn admin-btn-ghost" type="button" onClick={() => fileInput.current?.click()}>
+              Add documents
+            </button>
+            <button className="admin-btn" type="button" onClick={runReindex} disabled={indexing || docs.length === 0}>
+              {indexing ? "Re-indexing…" : pending > 0 ? `Re-index (${pending})` : "Re-index"}
+            </button>
+            <input
+              ref={fileInput}
+              className="admin-hidden"
+              type="file"
+              accept=".txt,.md"
+              multiple
+              onChange={(event) => {
+                addFiles(event.target.files);
+                event.target.value = "";
+              }}
+            />
+          </div>
+        </header>
+
+        <section
+          className={`admin-drop ${dragging ? "is-over" : ""}`}
+          onDragEnter={(event) => {
+            event.preventDefault();
+            setDragging(true);
+          }}
+          onDragOver={(event) => event.preventDefault()}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(event) => {
+            event.preventDefault();
+            setDragging(false);
+            addFiles(event.dataTransfer.files);
+          }}
+        >
+          <div className="admin-slot" aria-hidden="true" />
+          <p>
+            Drop .txt or .md files here, or{" "}
+            <button type="button" className="admin-link" onClick={() => fileInput.current?.click()}>
+              choose files
+            </button>
+            . A file with the same name replaces the old one.
+          </p>
+        </section>
+
+        <div className="admin-filter">
+          <label htmlFor="admin-search">Find a document</label>
+          <input
+            id="admin-search"
+            type="search"
+            value={filter}
+            placeholder="policy"
+            onChange={(event) => setFilter(event.target.value)}
+          />
+        </div>
+
+        {docs.length === 0 ? (
+          <p className="admin-empty">The shelves are empty. Add your first document above.</p>
+        ) : shown.length === 0 ? (
+          <p className="admin-empty">No document matches “{filter}”.</p>
+        ) : (
+          <ul className="admin-list">
+            {shown.map((doc) => (
+              <li key={doc.name} className="admin-doc" style={{ "--band": bandFor(doc.name) }}>
+                <span className="admin-spine" aria-hidden="true" />
+                <div className="admin-doc-text">
+                  <p className="admin-doc-name">{doc.name}</p>
+                  <p className="admin-doc-meta">
+                    {doc.sections} sections, {formatSize(doc.size)}, edited {formatDate(doc.updatedAt)}
+                  </p>
+                </div>
+                <span className={`admin-status ${doc.indexed ? "is-indexed" : "is-pending"}`}>
+                  {doc.indexed ? "Indexed" : "Not indexed"}
+                </span>
+                <div className="admin-doc-actions">
+                  <button className="admin-btn admin-btn-small admin-btn-ghost" type="button" onClick={() => openEditor(doc.name)}>
+                    Edit
+                  </button>
+                  <button
+                    className="admin-btn admin-btn-small admin-btn-danger"
+                    type="button"
+                    onClick={() => remove(doc.name)}
+                    aria-label={`Remove ${doc.name}`}
+                  >
+                    Remove
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <dialog ref={dialog} className="admin-dialog" onClose={() => setEditing(null)} aria-labelledby="admin-edit-title">
+        {editing && (
+          <form className="admin-editor" onSubmit={saveEdits}>
+            <header>
+              <h2 id="admin-edit-title">Editing {editing.name}</h2>
+              <p>Start each section with a line beginning “## ” so answers can cite it.</p>
+            </header>
+            <label className="admin-hidden" htmlFor="admin-edit-text">Document text</label>
+            <textarea id="admin-edit-text" value={draft} onChange={(event) => setDraft(event.target.value)} spellCheck />
+            <footer>
+              <button className="admin-btn admin-btn-ghost" type="button" onClick={closeEditor}>
+                Cancel
+              </button>
+              <button className="admin-btn" type="submit" disabled={saving || draft === editing.content}>
+                {saving ? "Saving…" : "Save changes"}
+              </button>
+            </footer>
+          </form>
+        )}
+      </dialog>
+
+      {toast && (
+        <div className={`admin-toast ${toast.kind === "error" ? "is-error" : ""}`} role={toast.kind === "error" ? "alert" : "status"}>
+          <span>{toast.message}</span>
+          {toast.action && (
+            <button
+              type="button"
+              onClick={() => {
+                const run = toast.action.run;
+                setToast(null);
+                run();
+              }}
+            >
+              {toast.action.label}
+            </button>
+          )}
+        </div>
+      )}
+    </main>
+  );
+}

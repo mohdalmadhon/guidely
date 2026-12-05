@@ -30,7 +30,7 @@ export function AnswerPanel({ status, question, result, error, onRetry, onClose 
         <p>{error}</p>
         <div className="ask-panel-actions">
           <button className="ask-btn" type="button" onClick={onRetry}>Try again</button>
-          <button className="ask-ghost" type="button" onClick={onClose}>Close</button>
+          <button className="ask-ghost" type="button" onClick={onClose}>Hide</button>
         </div>
       </section>
     );
@@ -47,7 +47,7 @@ export function AnswerPanel({ status, question, result, error, onRetry, onClose 
           <p className="ask-answer">
             None of the documents on the shelves answers this. Try different words, or ask an admin to add a document that covers it.
           </p>
-          <button className="ask-ghost" type="button" onClick={onClose}>Close</button>
+          <button className="ask-ghost" type="button" onClick={onClose}>Hide</button>
         </div>
       </section>
     );
@@ -65,7 +65,7 @@ export function AnswerPanel({ status, question, result, error, onRetry, onClose 
           <span>{sources.length} {sources.length === 1 ? "source" : "sources"}</span>
         </p>
         <h2 id="ask-answer-title">{question}</h2>
-        <button className="ask-close" type="button" onClick={onClose} aria-label="Close answer">×</button>
+        <button className="ask-close" type="button" onClick={onClose} aria-label="Hide answer">×</button>
       </header>
       <div className="ask-panel-body">
         <p className="ask-answer">{withCitations(result.answer, sources.length)}</p>

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { askQuestion } from "../api/ask";
 import { AnswerPanel } from "../components/answer_panel";
 import { LibraryScene } from "../components/library_scene";
@@ -17,6 +17,7 @@ export function AskPage() {
   const [error, setError] = useState("");
   const [citedDoc, setCitedDoc] = useState(null);
   const [bubble, setBubble] = useState("Ask me anything. I know every shelf.");
+  const [panelOpen, setPanelOpen] = useState(false);
   const requestId = useRef(0);
 
   const busy = status === "searching";
@@ -24,6 +25,16 @@ export function AskPage() {
   const listening = !busy && status !== "found" && focused && question.trim().length > 0;
 
   const shownBubble = listening ? "I'm listening…" : bubble;
+  const hasResult = status === "found" || status === "empty" || status === "error";
+
+  useEffect(() => {
+    if (!panelOpen) return;
+    const onKey = (event) => {
+      if (event.key === "Escape") setPanelOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [panelOpen]);
 
   const submit = async (text = question) => {
     const trimmed = text.trim();
@@ -37,6 +48,7 @@ export function AskPage() {
     setResult(null);
     setError("");
     setCitedDoc(null);
+    setPanelOpen(false);
     setStatus("searching");
     setBubble("Let me check the shelves…");
     const started = performance.now();
@@ -52,24 +64,30 @@ export function AskPage() {
         setResult(data);
         setCitedDoc(file);
         setStatus("found");
+        setPanelOpen(true);
         setBubble(`Found it in ${file}.`);
       } else {
         setStatus("empty");
+        setPanelOpen(true);
         setBubble("I couldn't find that in any book.");
       }
     } catch (err) {
       if (id !== requestId.current) return;
       setError(err.message);
       setStatus("error");
+      setPanelOpen(true);
       setBubble("Hmm, something went wrong.");
     }
   };
 
-  const close = () => {
-    setStatus("idle");
-    setResult(null);
-    setCitedDoc(null);
+  const hidePanel = () => {
+    setPanelOpen(false);
     setBubble("Anything else?");
+  };
+
+  const togglePanel = () => {
+    if (panelOpen) hidePanel();
+    else setPanelOpen(true);
   };
 
   const handleChange = (value) => {
@@ -78,7 +96,7 @@ export function AskPage() {
   };
 
   return (
-    <main id="ask" className="ask-page">
+    <main id="ask" className={`ask-page${panelOpen ? " has-panel" : ""}`}>
       <LibraryScene state={sceneState} citedDoc={citedDoc} listening={listening} bubble={shownBubble}>
         <div className="ask-slot ask-slot-prompt">
           <PromptBox
@@ -89,19 +107,28 @@ export function AskPage() {
             busy={busy}
           />
         </div>
-        {(status === "found" || status === "empty" || status === "error") && (
-          <div className="ask-slot ask-slot-answer">
-            <AnswerPanel
-              status={status}
-              question={asked}
-              result={result}
-              error={error}
-              onRetry={() => submit(asked)}
-              onClose={close}
-            />
-          </div>
-        )}
       </LibraryScene>
+      <div className={`ask-drawer${panelOpen ? " is-open" : ""}${hasResult ? "" : " is-empty"}`}>
+        <button
+          className="ask-drawer-tab"
+          type="button"
+          onClick={togglePanel}
+          aria-controls="ask-sidebar"
+          aria-expanded={panelOpen}
+        >
+          {panelOpen ? "Hide answer" : "Show answer"}
+        </button>
+        <aside id="ask-sidebar" className="ask-sidebar" aria-label="Answer" inert={!panelOpen}>
+          <AnswerPanel
+            status={status}
+            question={asked}
+            result={result}
+            error={error}
+            onRetry={() => submit(asked)}
+            onClose={hidePanel}
+          />
+        </aside>
+      </div>
     </main>
   );
 }

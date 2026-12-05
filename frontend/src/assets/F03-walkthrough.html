@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyForge F03 walkthrough (HTML mockup)</title>
+<style>
+:root{
+  --primary:#0A84FF;--pc:#0B2B4A;--onpc:#B9DCFF;--ink:#0B1220;
+  --surface:#0B1220;--glass:#131C2E;--border:#263149;
+  --t1:#F1F5F9;--t2:#CBD5E1;--t3:#64748B;
+  --error:#F87171;--success:#34D399;--successText:#6EE7B7;--warning:#FBBF24;--warningText:#FCD34D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;background:#05080F;color:var(--t1);padding:32px 24px 64px}
+header.page{max-width:1240px;margin:0 auto 28px}
+header.page h1{font-size:26px;font-weight:700}
+header.page p{color:var(--t2);font-size:14px;margin-top:6px;line-height:1.5;max-width:820px}
+.note{display:inline-block;margin-top:10px;font-size:12px;color:var(--warningText);border:1px solid #5b4a12;background:#2a2208;border-radius:8px;padding:6px 10px}
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:40px 28px;justify-items:center}
+figure{width:390px}
+figcaption{margin-top:12px;font-size:13px;color:var(--t2);line-height:1.45}
+figcaption b{color:var(--t1);display:block;font-size:14px;margin-bottom:2px}
+.phone{width:390px;height:844px;border-radius:52px;border:10px solid #1a1f2b;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.canvas{position:absolute;inset:0;background:linear-gradient(#0B1220,#10233A 50%,#10233A);overflow:hidden}
+.canvas::before,.canvas::after,.canvas .blob{content:"";position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(50px)}
+.canvas::before{background:rgba(0,98,204,.24);left:-150px;top:-170px}
+.canvas::after{background:rgba(50,173,230,.24);right:-140px;top:330px}
+.flat{position:absolute;inset:0;background:var(--surface)}
+.status{position:relative;z-index:2;height:50px;display:flex;justify-content:space-between;align-items:center;padding:0 30px 0 34px;font-weight:600;font-size:15px}
+.status .icons{display:flex;gap:6px;align-items:center}
+.bar{display:inline-block;width:17px;height:11px;border:1.5px solid var(--t1);border-radius:3px;position:relative}
+.bar::after{content:"";position:absolute;inset:1.5px;right:3px;background:var(--t1);border-radius:1px}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#000;border-radius:20px;z-index:3}
+.screen{position:relative;z-index:2;height:calc(100% - 50px);overflow:hidden;padding:0 28px}
+.navbar{display:flex;align-items:center;justify-content:space-between;height:44px;font-size:17px}
+.navbar .title{font-weight:600}
+.link{color:var(--primary)}
+.chev{color:var(--primary);font-size:20px}
+.large{font-size:28px;font-weight:700;margin-top:4px}
+.sub{font-size:13px;color:var(--t2);margin-top:4px}
+.caption{font-size:12px;color:var(--t2)}
+.label{font-size:13px;font-weight:600;color:var(--t2);margin:18px 0 8px}
+.glass{background:var(--glass);border:1px solid var(--border);border-radius:14px}
+.seg{display:flex;padding:4px;border-radius:10px}
+.seg span{flex:1;text-align:center;font-size:13px;color:var(--t2);height:44px;line-height:44px;border-radius:8px}
+.seg span.on{background:#0E1626;border:1px solid #3a4a6a;color:var(--t1);font-weight:600}
+.field{height:52px;border-radius:14px;padding:0 16px;display:flex;align-items:center;font-size:15px;color:var(--t3)}
+.btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:12px;background:var(--primary);color:var(--ink);font-weight:600;font-size:17px}
+.btn.off{opacity:.45}
+.btn2{display:flex;align-items:center;justify-content:center;height:50px;border-radius:12px;border:1px solid var(--border);background:var(--glass);color:var(--t1);font-weight:600;font-size:15px;flex:1}
+.btnd{display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px;background:var(--glass);border:1px solid var(--border);color:var(--error);font-weight:600;font-size:15px}
+.row{display:flex;gap:8px}
+.err{color:var(--error);font-size:13px;display:flex;gap:6px;margin-top:10px;line-height:1.4}
+.warn{color:var(--warningText);font-size:13px;display:flex;gap:6px;margin-top:10px;line-height:1.4}
+.center{text-align:center}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--success);color:#0F172A;font-weight:600;font-size:11px;border-radius:999px;padding:5px 10px}
+.card{padding:14px 16px;font-size:13px;line-height:1.45;color:var(--t1)}
+.card h4{font-size:13px;font-weight:600;margin-bottom:4px}
+.kp{display:flex;gap:10px;align-items:center;padding:11px 14px;font-size:13px;margin-bottom:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--primary);flex:none}
+.h{font-size:15px;font-weight:600;margin:16px 0 8px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--pc);color:var(--onpc);border-radius:12px;padding:6px 14px;font-size:13px;font-weight:600;width:100%;justify-content:space-between}
+.badge small{font-weight:400;font-size:11px;white-space:nowrap}
+.badge{white-space:nowrap}
+.skel{height:66px;margin-bottom:14px;padding:16px}
+.skel i{display:block;height:7px;border-radius:4px;background:#26314980;margin-bottom:10px}
+.skel i:last-child{width:72%}
+.dots{display:flex;gap:10px;justify-content:center;margin:20px 0}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--primary)}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#121a2b;border-top-left-radius:22px;border-top-right-radius:22px;border-top:1px solid var(--border);padding:10px 24px 34px}
+.grab{width:36px;height:5px;border-radius:3px;background:#3a455c;margin:0 auto 16px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:4}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(11,18,32,.92);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding-top:10px;z-index:3}
+.tabbar span{font-size:10px;color:var(--t3);display:flex;flex-direction:column;align-items:center;gap:4px}
+.tabbar span.on{color:var(--primary)}
+.tabbar svg{width:24px;height:24px}
+.search{height:36px;border-radius:10px;background:#1b2436;color:var(--t3);font-size:15px;display:flex;align-items:center;padding:0 10px;gap:6px;margin:6px 0 10px}
+.lrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #1d2638}
+.lrow .t{flex:1}
+.lrow .t b{font-size:15px;font-weight:600;display:block}
+.tag{display:inline-block;font-size:11px;background:var(--pc);color:var(--onpc);border-radius:999px;padding:2px 8px;margin:4px 4px 0 0}
+.icobtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:18px}
+.form{background:#131C2E;border-radius:12px;margin-bottom:8px}
+.form .fi{padding:12px 16px;border-bottom:1px solid #1f2a3f;font-size:15px}
+.form .fi:last-child{border-bottom:none}
+.fh{font-size:12px;color:var(--t3);text-transform:uppercase;letter-spacing:.3px;margin:16px 4px 6px}
+.ff{font-size:12px;color:var(--t3);margin:6px 4px 0;line-height:1.4}
+.toggle{width:51px;height:31px;border-radius:16px;background:var(--success);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;width:27px;height:27px;border-radius:50%;background:#fff;right:2px;top:2px}
+.folder{display:flex;align-items:center;padding:12px 14px 12px 18px;margin-bottom:8px;position:relative}
+.folder::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--success)}
+.folder .t{flex:1}
+.folder b{font-size:15px;font-weight:600;display:block}
+.folder small{font-size:12px;color:var(--t2)}
+.fbadge{font-size:11px;font-weight:600;background:var(--pc);color:var(--onpc);border-radius:999px;padding:4px 9px}
+.saved{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:8px}
+.saved .t{flex:1}
+.saved b{font-size:14px;display:block}
+.saved small{font-size:12px;color:var(--t2)}
+.alert{position:absolute;left:8px;right:8px;bottom:12px;z-index:5}
+.alert .grp{background:#1d2535;border-radius:14px;text-align:center;overflow:hidden}
+.alert .grp div{padding:16px;border-bottom:1px solid #2a3346;font-size:17px}
+.alert .grp div:last-child{border-bottom:none}
+.alert .grp .m{font-size:13px;color:var(--t2);padding:14px 16px}
+.alert .grp .m b{display:block;color:var(--t2);font-size:13px;margin-bottom:4px}
+.alert .cancel{margin-top:8px;background:#1d2535;border-radius:14px;text-align:center;padding:16px;font-size:17px;font-weight:600;color:var(--primary)}
+.quota-mark{width:64px;height:64px;border-radius:50%;background:var(--warning);color:#0F172A;font-weight:700;font-size:30px;display:flex;align-items:center;justify-content:center;margin:24px auto 18px}
+.opt{padding:12px 16px;margin-bottom:10px}
+.opt b{display:block;font-size:15px}
+.opt small{font-size:12px;color:var(--t2)}
+.opt.primary{background:var(--primary);color:var(--ink);border:none}
+.opt.primary small{color:var(--ink)}
+.empty{position:absolute;inset:0;display:flex;align-items:center;padding:0 20px}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>StudyForge · F03 AI Summary walkthrough</h1>
+  <p>Every step of adding a material and summarising it, in order, on the dark theme. Copy, colours and layout are taken from the code on <code>feat/F03-summary-firestore</code> and the Figma frames 35–41.</p>
+  <span class="note">HTML mockup recreated from the code, not screenshots of the running app.</span>
+</header>
+
+<main class="grid">
+
+<!-- 1 Library empty -->
+<figure>
+<div class="phone"><div class="flat"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div class="navbar"><span></span><span class="title">Library</span><span class="link" style="font-size:24px">+</span></div>
+  <div class="search">⌕ Search your materials</div>
+  <div class="empty" style="top:90px;bottom:84px">
+   <div><div style="display:flex;gap:8px;align-items:center;font-size:22px;font-weight:700"><span class="link">▥</span> Nothing here yet</div>
+   <p style="font-size:16px;color:var(--t2);margin-top:8px;line-height:1.45">Import a PDF, a photo, a scan or a link and it will live here, on your device, and available offline.</p></div>
+  </div>
+ </div>
+ <div class="tabbar"><span>⌂<br>Home</span><span class="on">▥<br>Library</span><span>✦<br>Coach</span><span>◔<br>Progress</span><span>☺<br>Profile</span></div>
+</div>
+<figcaption><b>1 · Empty library</b>The whole screen is filled with the app background, not a box on black.</figcaption>
+</figure>
+
+<!-- 2 Add material: choose PDF -->
+<figure>
+<div class="phone"><div class="flat"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div class="navbar"><span class="link">Cancel</span><span class="title">Add material</span><span style="width:50px"></span></div>
+  <div class="fh">Source</div>
+  <div class="form">
+   <div class="fi" style="display:flex;justify-content:space-between"><span>Paste text<br><small style="color:var(--t3);font-size:12px">Type or paste the material in directly.</small></span></div>
+   <div class="fi" style="display:flex;justify-content:space-between;align-items:center"><span>Choose a PDF<br><small style="color:var(--t3);font-size:12px">Its text is read on your device.</small></span><span class="link">✓</span></div>
+  </div>
+  <div class="fh">File</div>
+  <div class="form"><div class="fi" style="display:flex;gap:10px;align-items:center"><span class="link">▤</span> Lecture 4 — Trees.pdf <span style="margin-left:auto;color:var(--t3);font-size:13px">22 pages</span></div></div>
+  <div class="fh">Title</div>
+  <div class="form"><div class="fi">Lecture 4 — Trees</div></div>
+  <div class="fh">Tags</div>
+  <div class="form"><div class="fi">CS201, trees</div></div>
+  <div class="ff">Separate with commas.</div>
+  <div class="ff">Everything stays on your device. Only what the AI generates is saved.</div>
+  <div class="btn" style="margin-top:22px">Add to library</div>
+ </div>
+</div>
+<figcaption><b>2 · Add a PDF</b>Library → +. Choose a PDF, give it a title and tags, then Add to library. (This screen is Saleh's F02.)</figcaption>
+</figure>
+
+<!-- 3 Library with material -->
+<figure>
+<div class="phone"><div class="flat"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div class="navbar"><span></span><span class="title">Library</span><span class="link" style="font-size:24px">+</span></div>
+  <div class="search">⌕ Search your materials</div>
+  <div class="lrow"><span class="link">▤</span><div class="t"><b>Lecture 4 — Trees</b><span class="tag">CS201</span><span class="tag">trees</span></div><span class="icobtn">✦</span></div>
+  <div class="lrow"><span class="link">✎</span><div class="t"><b>Normalisation notes</b><span class="tag">DB</span></div><span class="icobtn">✦</span></div>
+ </div>
+ <div class="tabbar"><span>⌂<br>Home</span><span class="on">▥<br>Library</span><span>✦<br>Coach</span><span>◔<br>Progress</span><span>☺<br>Profile</span></div>
+</div>
+<figcaption><b>3 · Start F03</b>Tap the sparkles button (Summarise) on the material's row.</figcaption>
+</figure>
+
+<!-- 4 Configure -->
+<figure>
+<div class="phone"><div class="canvas"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div class="navbar"><span class="link">Cancel</span><span></span></div>
+  <div class="large">Summarise</div>
+  <div class="sub">Lecture 4 — Trees.pdf</div>
+  <div class="caption" style="margin-top:2px">22 pages · 3,412 words</div>
+  <div class="label">Length</div>
+  <div class="seg glass"><span>Short</span><span class="on">Standard</span><span>Exam-ready</span></div>
+  <div class="label">Style</div>
+  <div class="seg glass"><span class="on">Bullets</span><span>Narrative</span><span>Cornell</span></div>
+  <div class="label">Language</div>
+  <div class="glass center" style="height:44px;line-height:44px;font-size:13px;font-weight:600">English</div>
+  <div class="caption" style="margin-top:6px">Summaries are written in English for now.</div>
+  <div class="label">Focus topics (optional)</div>
+  <div class="field glass">e.g. AVL rotations, complexity</div>
+  <div class="btn" style="margin-top:26px">Generate summary</div>
+  <div class="caption center" style="margin-top:8px">15 of 15 free generations left today</div>
+ </div>
+</div>
+<figcaption><b>4 · Configure (frame 35)</b>Size line under the file name, Length and Style pickers, focus topics, Generate.</figcaption>
+</figure>
+
+<!-- 5 Too short -->
+<figure>
+<div class="phone"><div class="canvas"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div class="navbar"><span class="link">Cancel</span><span></span></div>
+  <div class="large">Summarise</div>
+  <div class="sub">Normalisation notes</div>
+  <div class="caption" style="margin-top:2px;color:var(--error)">142 words</div>
+  <div class="label">Length</div>
+  <div class="seg glass"><span>Short</span><span class="on">Standard</span><span>Exam-ready</span></div>
+  <div class="label">Style</div>
+  <div class="seg glass"><span class="on">Bullets</span><span>Narrative</span><span>Cornell</span></div>
+  <div class="label">Language</div>
+  <div class="glass center" style="height:44px;line-height:44px;font-size:13px;font-weight:600">English</div>
+  <div class="label">Focus topics (optional)</div>
+  <div class="field glass">e.g. AVL rotations, complexity</div>
+  <div class="btn off" style="margin-top:26px">Generate summary</div>
+  <div class="err">⊘ <span>This material is too short to summarise. It needs at least 200 words and has 142.</span></div>
+ </div>
+</div>
+<figcaption><b>5 · Size check</b>Shown as soon as the screen opens: Generate is off and the reason sits under it. Over 20,000 words or 150 pages gets the same treatment.</figcaption>
+</figure>
+
+<!-- 6 Generating -->
+<figure>
+<div class="phone"><div class="canvas"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div style="font-size:22px;font-weight:700;margin:30px 0 16px">Generating summary</div>
+  <div class="badge">☁ Cloud (Firebase AI) <small>Standard · Bullets · English</small></div>
+  <div style="margin-top:16px">
+   <div class="glass skel"><i></i><i></i></div><div class="glass skel"><i></i><i></i></div><div class="glass skel"><i></i><i></i></div><div class="glass skel"><i></i><i></i></div><div class="glass skel"><i></i><i></i></div>
+  </div>
+  <div class="dots"><i></i><i></i><i></i></div>
+  <div class="btn2" style="margin-top:20px">Cancel</div>
+ </div>
+</div>
+<figcaption><b>6 · Generating (frame 36)</b>Engine badge with the chosen settings. Cancel goes back to configure.</figcaption>
+</figure>
+
+<!-- 7 Result -->
+<figure>
+<div class="phone"><div class="canvas"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div class="navbar"><span class="chev">‹</span><span></span></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:22px;font-weight:700">Trees: Summary</div><span class="chip">▤ p.12 cite</span></div>
+  <div class="caption" style="margin-top:4px">Standard · Bullets · English</div>
+  <div class="caption" style="margin-top:2px;font-weight:600">✦ AI-drafted</div>
+  <div class="glass card" style="margin-top:10px;background:#0B2B4A80"><h4>TL;DR</h4>A tree is a hierarchy with one root; each node holds children, enabling fast search.</div>
+  <div class="h">Key points</div>
+  <div class="glass kp"><span class="dot"></span>Root, parent, child, leaf</div>
+  <div class="glass kp"><span class="dot"></span>Binary tree: at most 2 children</div>
+  <div class="glass kp"><span class="dot"></span>Traversal: in/pre/post-order</div>
+  <div class="h">Glossary</div>
+  <div class="glass card"><h4>Leaf</h4>A node with no children.<div style="color:var(--successText);font-size:11px;margin-top:4px">Confidence: high · 92%</div></div>
+  <div class="btn" style="margin-top:14px">Make cards</div>
+  <div class="row" style="margin-top:8px"><div class="btn2">Edit</div><div class="btn2">Save</div><div class="btn2">Share</div></div>
+ </div>
+</div>
+<figcaption><b>7 · Result (frame 37)</b>Settings line, citation chip, Make cards, then Edit / Save / Share. Scroll down for the disclaimer and Delete summary.</figcaption>
+</figure>
+
+<!-- 8 Source sheet -->
+<figure>
+<div class="phone"><div class="canvas"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div class="navbar"><span class="chev">‹</span><span></span></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:22px;font-weight:700">Trees: Summary</div><span class="chip">▤ p.12 cite</span></div>
+  <div class="glass skel" style="margin-top:16px"><i></i><i></i></div>
+ </div>
+ <div class="dim"></div>
+ <div class="sheet">
+  <div class="grab"></div>
+  <div style="font-size:17px;font-weight:600">Source · p.12</div>
+  <div class="sub">Lecture 4 — Trees.pdf</div>
+  <div class="glass card" style="margin-top:14px;min-height:110px">“…a binary tree has at most two children per node, enabling logarithmic search in balanced cases…”</div>
+  <div style="color:var(--successText);font-size:12px;margin-top:10px">Relevance 92%</div>
+  <div class="btn" style="margin-top:16px">Open in viewer</div>
+ </div>
+</div>
+<figcaption><b>8 · Citation (frame 38)</b>Tap the green chip to see the quoted passage and open the page.</figcaption>
+</figure>
+
+<!-- 9 Edit sheet -->
+<figure>
+<div class="phone"><div class="flat" style="background:#0B1220"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen" style="padding:0 16px">
+  <div class="navbar" style="justify-content:center"><span class="title">Edit summary</span></div>
+  <div class="fh">Title</div><div class="form"><div class="fi">Trees: Summary</div></div>
+  <div class="fh">TL;DR</div><div class="form"><div class="fi" style="line-height:1.4">A tree is a hierarchy with one root; each node holds children, enabling fast search.</div></div>
+  <div class="fh">Key points</div>
+  <div class="form"><div class="fi">Root, parent, child, leaf <span style="float:right;color:var(--error)">⊖</span></div><div class="fi">Binary tree: at most 2 children <span style="float:right;color:var(--error)">⊖</span></div><div class="fi link">⊕ Add key point</div></div>
+  <div class="form" style="margin-top:14px"><div class="fi" style="display:flex;align-items:center;justify-content:space-between">✦ Keep “AI-drafted” label <span class="toggle"></span></div></div>
+  <div class="ff">Citation chips (p.12) stay attached after you edit.</div>
+  <div class="row" style="margin-top:12px"><div class="btn2">Regenerate part</div><div class="btn2">Regenerate all</div></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 28px 26px;background:rgba(18,26,43,.95);border-top:1px solid var(--border)">
+   <div class="btn">Save changes</div>
+   <div class="btnd" style="margin-top:8px">Discard</div>
+  </div>
+ </div>
+</div>
+<figcaption><b>9 · Edit (frame 39)</b>Edit title, TL;DR and points. Regenerate part rewrites only the key points; Regenerate all rewrites everything.</figcaption>
+</figure>
+
+<!-- 10 Saved -->
+<figure>
+<div class="phone"><div class="canvas"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div class="glass card" style="margin-top:6px"><h4>Leaf</h4>A node with no children.<div style="color:var(--successText);font-size:11px;margin-top:4px">Confidence: high · 92%</div></div>
+  <div class="btn" style="margin-top:14px">Make cards</div>
+  <div class="row" style="margin-top:8px"><div class="btn2">Edit</div><div class="btn2" style="color:var(--t3)">Saved</div><div class="btn2">Share</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+   <span style="color:var(--successText);font-size:13px;font-weight:600">✓ Summary saved</span>
+   <span class="link" style="font-size:13px;font-weight:600">⊕ Add to a folder</span>
+  </div>
+  <p class="caption" style="margin-top:16px">AI can make mistakes. Check important details.</p>
+  <div class="btnd" style="margin-top:16px">Delete summary</div>
+ </div>
+</div>
+<figcaption><b>10 · Saved</b>Save stores it in Firestore under your account. "Add to a folder" appears.</figcaption>
+</figure>
+
+<!-- 11 Folder sheet -->
+<figure>
+<div class="phone"><div class="flat" style="background:#0B1220"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div class="large" style="margin-top:12px">Save to folder</div>
+  <div class="search" style="margin-top:12px">⌕ Search folders</div>
+  <div class="glass folder"><div class="t"><b>CS201 · Data Structures</b><small>12 items · Private</small></div><span class="fbadge">Selected</span></div>
+  <div class="glass folder"><div class="t"><b>Exam revision</b><small>8 items · Private</small></div></div>
+  <div class="glass folder"><div class="t"><b>Study group — Trees</b><small>5 members can see it</small></div><span class="fbadge">Shared</span></div>
+  <div class="glass folder"><div class="t"><b>＋ Create new folder</b><small>Private by default</small></div></div>
+  <p class="caption" style="margin-top:6px">Shared folders show who will see the summary before you save it.</p>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 28px 26px;background:rgba(18,26,43,.95);border-top:1px solid var(--border)">
+   <div class="btn">Save here</div>
+   <div class="btn2" style="margin-top:8px;flex:none">Cancel</div>
+  </div>
+ </div>
+</div>
+<figcaption><b>11 · Save to folder (frame 40)</b>Pick a folder (one is preselected), or create one, then Save here.</figcaption>
+</figure>
+
+<!-- 12 Added to folder -->
+<figure>
+<div class="phone"><div class="canvas"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div class="btn" style="margin-top:6px">Make cards</div>
+  <div class="row" style="margin-top:8px"><div class="btn2">Edit</div><div class="btn2" style="color:var(--t3)">Saved</div><div class="btn2">Share</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+   <span style="color:var(--successText);font-size:13px;font-weight:600">✓ Summary saved</span>
+   <span class="link" style="font-size:13px;font-weight:600">⊕ Add to a folder</span>
+  </div>
+  <div style="color:var(--successText);font-size:13px;font-weight:600;margin-top:4px">▰ Added to CS201 · Data Structures</div>
+  <p class="caption" style="margin-top:16px">AI can make mistakes. Check important details.</p>
+  <div class="btnd" style="margin-top:16px">Delete summary</div>
+ </div>
+</div>
+<figcaption><b>12 · Filed</b>The result confirms which folder the summary went into.</figcaption>
+</figure>
+
+<!-- 13 Saved list -->
+<figure>
+<div class="phone"><div class="canvas"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div class="navbar"><span class="link">Cancel</span><span></span></div>
+  <div class="large">Summarise</div>
+  <div class="sub">Lecture 4 — Trees.pdf</div>
+  <div class="caption">22 pages · 3,412 words</div>
+  <div class="label">Length</div>
+  <div class="seg glass"><span>Short</span><span class="on">Standard</span><span>Exam-ready</span></div>
+  <div class="label">Style</div>
+  <div class="seg glass"><span class="on">Bullets</span><span>Narrative</span><span>Cornell</span></div>
+  <div class="btn" style="margin-top:22px">Generate summary</div>
+  <div class="caption center" style="margin-top:8px">14 of 15 free generations left today</div>
+  <div class="label" style="margin-top:22px">Saved summaries</div>
+  <div class="glass saved"><span class="link">▤</span><div class="t"><b>Trees: Summary</b><small>Standard · Bullets · English · 5 Dec 2026</small></div><span style="color:var(--t3)">›</span></div>
+  <div class="glass saved"><span class="link">▤</span><div class="t"><b>Trees exam sheet</b><small>Exam-ready · Cornell · English · 3 Dec 2026</small></div><span style="color:var(--t3)">›</span></div>
+ </div>
+</div>
+<figcaption><b>13 · Saved summaries</b>Open Summarise on the same material again: saved summaries load from Firestore, even after reinstalling.</figcaption>
+</figure>
+
+<!-- 14 Delete -->
+<figure>
+<div class="phone"><div class="canvas"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div class="btn" style="margin-top:6px">Make cards</div>
+  <div class="row" style="margin-top:8px"><div class="btn2">Edit</div><div class="btn2" style="color:var(--t3)">Saved</div><div class="btn2">Share</div></div>
+  <p class="caption" style="margin-top:16px">AI can make mistakes. Check important details.</p>
+  <div class="btnd" style="margin-top:16px">Delete summary</div>
+ </div>
+ <div class="dim"></div>
+ <div class="alert">
+  <div class="grp"><div class="m"><b>Delete this summary?</b>It will be removed from your saved summaries on every device you sign in on.</div><div style="color:var(--error)">Delete</div></div>
+  <div class="cancel">Cancel</div>
+ </div>
+</div>
+<figcaption><b>14 · Delete</b>Asks first, then removes it from Firestore and returns to Summarise.</figcaption>
+</figure>
+
+<!-- 15 Quota -->
+<figure>
+<div class="phone"><div class="canvas"></div><div class="island"></div>
+ <div class="status"><span>9:41</span><span class="icons">▂▄▆ <span class="bar"></span></span></div>
+ <div class="screen">
+  <div class="navbar"><span class="link">‹ Back</span><span></span></div>
+  <div class="quota-mark">!</div>
+  <div class="center" style="font-size:22px;font-weight:700">Daily limit reached</div>
+  <div class="center sub" style="font-size:15px;margin-top:8px">Your free AI generations reset in 3 h 12 m.</div>
+  <div style="margin-top:30px">
+   <div class="glass opt"><b>Switch to on-device engine</b><small>Unlimited · private</small></div>
+   <div class="glass opt primary"><b>Upgrade plan</b><small>Plus BHD 1.900 / term</small></div>
+   <div class="btn2" style="flex:none">Try again later</div>
+  </div>
+ </div>
+</div>
+<figcaption><b>15 · Daily limit (frame 41)</b>After 15 cloud generations on the free plan. Leaving keeps any draft you were regenerating.</figcaption>
+</figure>
+
+</main>
+</body>
+</html>
