@@ -1,0 +1,193 @@
+.lib-stage {
+  --s: 4;
+  --scene-w: 360px;
+  --scene-h: 208px;
+
+  position: relative;
+  width: 100%;
+  background: #0c0709;
+}
+
+.lib-frame {
+  position: relative;
+  overflow: hidden;
+  height: calc(var(--scene-h) * var(--s));
+  border-bottom: 4px solid #000000;
+}
+
+.lib-overlay,
+.lib-panels {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--scene-w) * var(--s));
+  height: calc(var(--scene-h) * var(--s));
+  margin-left: calc(var(--scene-w) * var(--s) / -2);
+  pointer-events: none;
+}
+
+.lib-overlay {
+  z-index: 20;
+}
+
+.lib-panels {
+  z-index: 30;
+}
+
+.lib-panels > * {
+  pointer-events: auto;
+}
+
+.lib-bubble {
+  position: absolute;
+  margin: 0;
+  max-width: 260px;
+  padding: 8px 12px;
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-size: 15px;
+  line-height: 1.3;
+  color: #241812;
+  background: #efe2c2;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+  transform: translateY(-100%);
+  white-space: nowrap;
+}
+
+.lib-bubble::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  bottom: -11px;
+  width: 10px;
+  height: 8px;
+  background: #000000;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.lib-bubble-left {
+  transform: translate(-100%, -100%);
+}
+
+.lib-bubble-left::after {
+  left: auto;
+  right: 10px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+@media (max-width: 1099px) {
+  .lib-panels {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 16px 14px 24px;
+  }
+
+  .lib-bubble {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+}
+
+.lib-scene {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--scene-w);
+  height: var(--scene-h);
+  margin-left: calc(var(--scene-w) * var(--s) / -2);
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+  background: #120a0e;
+}
+
+.lib-part {
+  position: absolute;
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
+}
+
+.lib-librarian {
+  position: absolute;
+  pointer-events: none;
+}
+
+.lib-sprite {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position-x: 0;
+  image-rendering: pixelated;
+  animation-name: lib-sprite-strip;
+  animation-iteration-count: infinite;
+}
+
+@keyframes lib-sprite-strip {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: var(--strip);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lib-sprite {
+    animation: none;
+  }
+}
+
+.lib-darkness {
+  --lit: #fff1d6;
+  --warm: #e2bd92;
+  --dim: #b8948a;
+  --shade: #866a7a;
+
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(circle at 60px 33px, var(--lit) 0 14px, var(--warm) 14px 34px, var(--dim) 34px 60px, var(--shade) 60px 88px, transparent 88px),
+    radial-gradient(circle at 300px 33px, var(--lit) 0 14px, var(--warm) 14px 34px, var(--dim) 34px 60px, var(--shade) 60px 88px, transparent 88px),
+    radial-gradient(circle at 180px 29px, var(--lit) 0 12px, var(--warm) 12px 30px, var(--dim) 30px 54px, var(--shade) 54px 80px, transparent 80px),
+    radial-gradient(circle at 192px 150px, var(--lit) 0 10px, var(--warm) 10px 24px, var(--dim) 24px 42px, var(--shade) 42px 62px, transparent 62px),
+    radial-gradient(circle at 252px 152px, var(--lit) 0 7px, var(--warm) 7px 17px, var(--dim) 17px 32px, var(--shade) 32px 46px, transparent 46px),
+    radial-gradient(ellipse at 50% 55%, #66505f 0 52%, #4e3c50 52% 70%, #3a2c40 70%);
+}
+
+.lib-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 13;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 60px 33px, rgba(255, 196, 110, 0.32) 0 9px, rgba(255, 170, 80, 0.14) 9px 17px, transparent 17px),
+    radial-gradient(circle at 300px 33px, rgba(255, 196, 110, 0.32) 0 9px, rgba(255, 170, 80, 0.14) 9px 17px, transparent 17px),
+    radial-gradient(circle at 180px 29px, rgba(255, 196, 110, 0.32) 0 9px, rgba(255, 170, 80, 0.14) 9px 16px, transparent 16px),
+    radial-gradient(circle at 192px 150px, rgba(255, 196, 110, 0.3) 0 6px, rgba(255, 170, 80, 0.12) 6px 12px, transparent 12px),
+    radial-gradient(circle at 252px 152px, rgba(255, 196, 110, 0.3) 0 5px, rgba(255, 170, 80, 0.12) 5px 10px, transparent 10px);
+}
+
+.lib-edges {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #0c0709 0,
+    rgba(12, 7, 9, 0.85) 3%,
+    rgba(12, 7, 9, 0.45) 7%,
+    rgba(12, 7, 9, 0) 13%,
+    rgba(12, 7, 9, 0) 87%,
+    rgba(12, 7, 9, 0.45) 93%,
+    rgba(12, 7, 9, 0.85) 97%,
+    #0c0709 100%
+  );
+}

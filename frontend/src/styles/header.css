@@ -1,0 +1,118 @@
+.client-header {
+  --header-bg: #1f130c;
+  --header-edge: #4a2b1a;
+  --header-text: #efe2c2;
+  --header-muted: #a8957a;
+  --header-gold: #c8923a;
+  --header-gold-hi: #f0c46a;
+  --header-gold-dk: #7a5418;
+  --header-ink: #241812;
+
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 64px;
+  padding: 0 32px;
+  margin: 0;
+  background-color: var(--header-bg);
+  border-bottom: 4px solid #000000;
+  box-shadow: inset 0 -4px 0 var(--header-edge);
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+}
+
+.client-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 26px;
+  color: var(--header-text);
+  text-decoration: none;
+}
+
+.client-header .brand img {
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+}
+
+.client-header nav ul {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.client-header .header-btn {
+  display: block;
+  padding: 7px 14px;
+  font-size: 17px;
+  color: var(--header-muted);
+  text-decoration: none;
+}
+
+.client-header .header-btn:hover {
+  color: var(--header-text);
+}
+
+.client-header .header-btn[aria-current="page"] {
+  color: var(--header-ink);
+  background: var(--header-gold);
+  box-shadow:
+    inset 0 3px 0 var(--header-gold-hi),
+    inset 0 -4px 0 var(--header-gold-dk);
+}
+
+.client-header .header-btn:focus-visible,
+.client-header .brand:focus-visible {
+  outline: 3px solid var(--header-gold-hi);
+  outline-offset: 2px;
+}
+
+.client-header .status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 0 auto;
+  font-size: 15px;
+  color: var(--header-muted);
+}
+
+.client-header .status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 0 2px #000000;
+}
+
+.client-header .status.is-online::before {
+  background: #6fbf73;
+}
+
+.client-header .status.is-offline::before {
+  background: #c0504a;
+}
+
+@media (max-width: 760px) {
+  .client-header {
+    gap: 14px;
+    padding: 0 14px;
+  }
+
+  .client-header .brand {
+    font-size: 21px;
+  }
+
+  .client-header .header-btn {
+    padding: 6px 8px;
+    font-size: 15px;
+  }
+
+  .client-header .status {
+    display: none;
+  }
+}
