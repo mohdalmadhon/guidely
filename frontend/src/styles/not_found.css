@@ -1,0 +1,154 @@
+.nf-page {
+  --parchment: #efe2c2;
+  --paper: #fbf3df;
+  --ink: #241812;
+  --wine: #7a2e36;
+  --wine-dk: #4a1a22;
+  --wine-hi: #a8484f;
+
+  min-height: calc(100vh - 64px);
+  min-height: calc(100dvh - 64px);
+  background: #0c0709;
+  font-family: system-ui, "Segoe UI", sans-serif;
+}
+
+.lost-slump {
+  position: absolute;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.lost-darkness {
+  --lit: #fff1d6;
+  --warm: #e2bd92;
+  --dim: #9c7a72;
+  --shade: #4a3a46;
+  --night: #1e161e;
+
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(circle at 180px 29px, var(--lit) 0 10px, var(--warm) 10px 20px, var(--dim) 20px 28px, transparent 28px),
+    radial-gradient(ellipse 24px 30px at 180px 168px, var(--warm) 0 60%, var(--dim) 60% 85%, transparent 85%),
+    radial-gradient(ellipse 50px 16px at 180px 184px, var(--lit) 0 40%, var(--warm) 40% 70%, var(--dim) 70% 100%, transparent 100%),
+    var(--night);
+}
+
+.lost-beam {
+  position: absolute;
+  left: 140px;
+  top: 34px;
+  z-index: 12;
+  width: 80px;
+  height: 152px;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(255, 214, 150, 0.3) 0 20%, rgba(255, 200, 130, 0.2) 20% 50%, rgba(255, 190, 120, 0.12) 50% 76%, rgba(255, 180, 110, 0.05) 76%);
+}
+
+.lost-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 13;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 180px 29px, rgba(255, 196, 110, 0.36) 0 8px, rgba(255, 170, 80, 0.16) 8px 15px, transparent 15px);
+}
+
+.nf-copy {
+  position: absolute;
+  left: calc(var(--s) * 236px);
+  top: calc(var(--s) * 104px);
+  width: calc(var(--s) * 116px);
+  color: var(--parchment);
+}
+
+.nf-copy h1 {
+  margin: 0 0 12px;
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: calc(var(--s) * 7.5px);
+  line-height: 1.1;
+}
+
+.nf-copy p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #cbb994;
+}
+
+.nf-slip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 100%;
+  padding: 6px 12px 8px;
+  color: var(--ink) !important;
+  background: var(--paper);
+  border: 4px solid #000000;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+  transform: rotate(-1.5deg);
+}
+
+.nf-slip span {
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-size: 13px;
+  color: #5e4a3a;
+}
+
+.nf-slip code {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nf-btn,
+.nf-ghost {
+  padding: 10px 16px;
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  border: 3px solid #000000;
+}
+
+.nf-btn {
+  color: var(--parchment);
+  background: var(--wine);
+  box-shadow: inset 0 -4px 0 var(--wine-dk), inset 0 3px 0 var(--wine-hi);
+}
+
+.nf-ghost {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.nf-btn:focus-visible,
+.nf-ghost:focus-visible {
+  outline: 3px solid #f0c46a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1099px) {
+  .nf-copy {
+    position: static;
+    width: auto;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .nf-copy h1 {
+    font-size: 30px;
+  }
+}

@@ -1,0 +1,81 @@
+.confirm-dialog {
+  --c-parchment: #efe2c2;
+  --c-parchment-2: #ddcaa0;
+  --c-ink: #241812;
+  --c-ink-soft: #5e4a3a;
+  --c-wine: #7a2e36;
+  --c-wine-dk: #4a1a22;
+  --c-wine-hi: #a8484f;
+  --c-red: #9a2a2a;
+  --c-red-dk: #5e1414;
+  --c-red-hi: #c44a4a;
+  --c-gold-hi: #f0c46a;
+
+  width: min(440px, 100% - 32px);
+  padding: 0;
+  color: var(--c-ink);
+  background: var(--c-parchment);
+  border: 4px solid #000000;
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.55);
+}
+
+.confirm-dialog::backdrop {
+  background: rgba(12, 7, 9, 0.75);
+}
+
+.confirm-body {
+  padding: 20px 22px 16px;
+  border-bottom: 4px dotted var(--c-parchment-2);
+}
+
+.confirm-body h2 {
+  margin: 0;
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.confirm-body p {
+  margin: 8px 0 0;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--c-ink-soft);
+}
+
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px 18px;
+}
+
+.confirm-btn {
+  padding: 9px 18px;
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--c-parchment);
+  background: var(--c-wine);
+  border: 0;
+  box-shadow: inset 0 -4px 0 var(--c-wine-dk), inset 0 3px 0 var(--c-wine-hi);
+  cursor: pointer;
+}
+
+.confirm-btn-ghost {
+  color: var(--c-ink);
+  background: transparent;
+  box-shadow: inset 0 0 0 3px var(--c-ink);
+}
+
+.confirm-btn-danger {
+  background: var(--c-red);
+  box-shadow: inset 0 -4px 0 var(--c-red-dk), inset 0 3px 0 var(--c-red-hi);
+}
+
+.confirm-btn:focus-visible {
+  outline: 3px solid var(--c-gold-hi);
+  outline-offset: 2px;
+}

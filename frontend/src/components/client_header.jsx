@@ -1,40 +1,28 @@
-import { useState } from "react";
 import "@fontsource/pixelify-sans/400.css";
 import "@fontsource/pixelify-sans/600.css";
+import { Link, NavLink } from "react-router-dom";
 import logo from "../assets/logo-book.png";
 import "../styles/header.css";
 
 export function ClientHeader() {
-    const [active, setActive] = useState("ask");
-
     return (
         <header className="client-header">
-            <a className="brand" href="#ask" onClick={() => setActive("ask")}>
+            <Link className="brand" to="/client">
                 <img src={logo} alt="" />
                 <span>Guidely</span>
-            </a>
+            </Link>
 
             <nav aria-label="Main">
                 <ul>
                     <li>
-                        <a
-                            className="header-btn"
-                            href="#ask"
-                            aria-current={active === "ask" ? "page" : undefined}
-                            onClick={() => setActive("ask")}
-                        >
+                        <NavLink className="header-btn" to="/client">
                             Ask
-                        </a>
+                        </NavLink>
                     </li>
                     <li>
-                        <a
-                            className="header-btn"
-                            href="#docs"
-                            aria-current={active === "documents" ? "page" : undefined}
-                            onClick={() => setActive("documents")}
-                        >
+                        <NavLink className="header-btn" to="/documents">
                             Documents
-                        </a>
+                        </NavLink>
                     </li>
                 </ul>
             </nav>

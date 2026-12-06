@@ -1,0 +1,26 @@
+Header:
+name: MOHAMMED ALMADHOON
+phone: +973 39351151
+GitHub: gitHub.com/mohdalmadhon
+website: mohdalmadhon.github.io/portfolio
+title: full stack developer
+summary:
+A student and a Dedicated Full-Stack Developer with a focus on Vue, React and Golang. experienced shipping scalable web apps with RESTful API integration with a scalable database servers.  
+Education:
+Bachelor in programming polytechnic university. Expected June 2028 
+Full stack Program in Reboot coding institute expected August 2027
+
+Technical skills:
+Tools: Git, Docker, Postman
+Databases and Backend: Go, MySQL, SQLite, FastAPI
+Frontend: JavaScript, TypeScript, Vue, React
+
+Projects:
+social-network:
+	a full stack look a like App of facebook built using JavaScript Vue, Go, SQLite for backend. it feature real 	time connection. Communities and (add a feature a good one).
+celeste-remake:
+	a DOM based remake of the game celeste built using a costume made game engine with vanilla Javascript. 	supporting different languages, developer mode allowing players to create their own levels, (add one more 	sentense).
+Guidely:
+	(write the whole thing)
+
+

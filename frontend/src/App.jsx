@@ -1,17 +1,33 @@
-import { useState } from 'react'
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 
-import './App.css'
 import { ClientHeader } from './components/client_header'
 import { AskPage } from './pages/ask_page'
+import { AdminPage } from './pages/admin_page'
+import { DocumentsPage } from './pages/documents_page'
+import { NotFoundPage } from './pages/not_found_page'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function Layout() {
   return (
     <>
-      <ClientHeader/>
-      <AskPage/>
+      <ClientHeader />
+      <Outlet />
     </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/client" replace />} />
+        <Route element={<Layout />}>
+          <Route path="/client" element={<AskPage />} />
+          <Route path="/documents" element={<DocumentsPage />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 

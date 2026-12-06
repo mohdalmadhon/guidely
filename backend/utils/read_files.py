@@ -24,4 +24,15 @@ def chunk_data(docs: list[dict]) -> list:
         metadatas=[{"source": d["file"]} for d in docs],
     )
 
+def free_name(folder: Path, filename: str) -> str:
+    name = Path(filename).name
+    stem = Path(name).stem
+    suffix = Path(name).suffix
+    candidate = name
+    i = 1
+    while (folder / candidate).exists():
+        candidate = f"{stem} ({i}){suffix}"
+        i += 1
+    return candidate
+
 
