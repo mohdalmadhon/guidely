@@ -12,6 +12,7 @@ dependencies = [
     "fastapi[standard]>=0.165.0",
     "langchain-text-splitters>=1.2.0",
     "numpy>=2.5.5",
+    "python-multipart>=0.0.34",
     "sentence-transformers>=6.3.0",
 ]
 

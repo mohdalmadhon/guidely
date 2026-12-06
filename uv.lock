@@ -489,6 +489,7 @@ dependencies = [
     { name = "fastapi", extra = ["standard"] },
     { name = "langchain-text-splitters" },
     { name = "numpy" },
+    { name = "python-multipart" },
     { name = "sentence-transformers" },
 ]
 
@@ -498,6 +499,7 @@ requires-dist = [
     { name = "fastapi", extras = ["standard"], specifier = ">=0.165.0" },
     { name = "langchain-text-splitters", specifier = ">=1.2.0" },
     { name = "numpy", specifier = ">=2.5.5" },
+    { name = "python-multipart", specifier = ">=0.0.34" },
     { name = "sentence-transformers", specifier = ">=6.3.0" },
 ]
 

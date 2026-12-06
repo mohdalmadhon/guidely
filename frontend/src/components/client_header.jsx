@@ -1,35 +1,28 @@
 import "@fontsource/pixelify-sans/400.css";
 import "@fontsource/pixelify-sans/600.css";
+import { Link, NavLink } from "react-router-dom";
 import logo from "../assets/logo-book.png";
 import "../styles/header.css";
 
-export function ClientHeader({ page = "ask" }) {
+export function ClientHeader() {
     return (
         <header className="client-header">
-            <a className="brand" href="#ask">
+            <Link className="brand" to="/">
                 <img src={logo} alt="" />
                 <span>Guidely</span>
-            </a>
+            </Link>
 
             <nav aria-label="Main">
                 <ul>
                     <li>
-                        <a
-                            className="header-btn"
-                            href="#ask"
-                            aria-current={page === "ask" ? "page" : undefined}
-                        >
+                        <NavLink className="header-btn" to="/" end>
                             Ask
-                        </a>
+                        </NavLink>
                     </li>
                     <li>
-                        <a
-                            className="header-btn"
-                            href="#admin"
-                            aria-current={page === "admin" ? "page" : undefined}
-                        >
+                        <NavLink className="header-btn" to="/admin">
                             Documents
-                        </a>
+                        </NavLink>
                     </li>
                 </ul>
             </nav>

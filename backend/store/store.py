@@ -4,7 +4,9 @@ from pathlib import Path
 import faiss
 import numpy as np
 
-INDEX_DIR = Path("backend/data/index")
+from backend.utils.constants import BACKEND_DIR
+
+INDEX_DIR = BACKEND_DIR / "data" / "index"
 INDEX_PATH = INDEX_DIR / "index.faiss"
 CHUNKS_PATH = INDEX_DIR / "chunks.json"
 

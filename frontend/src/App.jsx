@@ -1,28 +1,21 @@
-import { useEffect, useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import './App.css'
 import { ClientHeader } from './components/client_header'
 import { AskPage } from './pages/ask_page'
 import { AdminPage } from './pages/admin_page'
-
-function currentPage() {
-  return window.location.hash === '#admin' ? 'admin' : 'ask'
-}
+import { NotFoundPage } from './pages/not_found_page'
 
 function App() {
-  const [page, setPage] = useState(currentPage)
-
-  useEffect(() => {
-    const onHashChange = () => setPage(currentPage())
-    window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
-  }, [])
-
   return (
-    <>
-      <ClientHeader page={page} />
-      {page === 'admin' ? <AdminPage /> : <AskPage />}
-    </>
+    <BrowserRouter>
+      <ClientHeader />
+      <Routes>
+        <Route path="/" element={<AskPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 

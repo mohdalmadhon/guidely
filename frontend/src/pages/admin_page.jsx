@@ -41,7 +41,13 @@ export function AdminPage() {
   const dialog = useRef(null);
   const toastTimer = useRef(null);
 
-  const refresh = async () => setDocs(await listDocuments());
+  const refresh = async () => {
+    try {
+      setDocs(await listDocuments());
+    } catch (error) {
+      showToast(error.message, "error");
+    }
+  };
 
   useEffect(() => {
     refresh();
@@ -103,15 +109,24 @@ export function AdminPage() {
   };
 
   const remove = async (name) => {
-    const removed = await deleteDocument(name);
+    let removed;
+    try {
+      removed = await deleteDocument(name);
+    } catch (error) {
+      showToast(error.message, "error");
+      return;
+    }
     await refresh();
-    if (!removed) return;
     showToast(`Removed ${name}.`, "info", {
       label: "Undo",
       run: async () => {
-        await restoreDocument(removed);
-        await refresh();
-        showToast(`${name} is back on the shelves.`);
+        try {
+          await restoreDocument(removed);
+          await refresh();
+          showToast(`${name} is back on the shelves. Re-index so answers can use it.`);
+        } catch (error) {
+          showToast(error.message, "error");
+        }
       },
     });
   };
@@ -122,9 +137,7 @@ export function AdminPage() {
       const report = await reindex();
       setLastIndex(report.at);
       await refresh();
-      showToast(
-        `Re-indexed ${report.sections} sections in ${report.seconds.toFixed(1)} s. ${report.reindexed} changed, ${report.skipped} unchanged and skipped.`,
-      );
+      showToast(`Re-indexed ${report.files} documents into ${report.chunks} chunks in ${report.seconds.toFixed(1)} s.`);
     } catch (error) {
       showToast(error.message, "error");
     } finally {
@@ -190,7 +203,7 @@ export function AdminPage() {
             <button type="button" className="admin-link" onClick={() => fileInput.current?.click()}>
               choose files
             </button>
-            . A file with the same name replaces the old one.
+            . To replace a document, remove the old one first.
           </p>
         </section>
 
