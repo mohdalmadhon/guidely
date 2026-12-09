@@ -99,26 +99,120 @@
   color: var(--parchment);
 }
 
-.docs-group + .docs-group {
-  margin-top: 44px;
+.docs-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 22px;
+  padding: 8px 10px;
+  background: var(--wood-dk);
+  border: 3px solid #000000;
+  box-shadow: inset 0 0 0 2px var(--wood-edge);
 }
 
-.docs-group-title {
-  display: flex;
+.docs-crumb-step {
+  display: inline-flex;
   align-items: center;
+}
+
+.docs-crumb-sep {
+  padding: 0 4px;
+  color: var(--muted);
+}
+
+.docs-crumb {
+  padding: 5px 9px;
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-size: 16px;
+  color: var(--cream);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.docs-crumb:hover {
+  color: var(--gold-hi);
+}
+
+.docs-crumb.is-here {
+  color: var(--ink);
+  background: var(--gold);
+  box-shadow: inset 0 2px 0 var(--gold-hi), inset 0 -3px 0 #7a5418;
+  cursor: default;
+}
+
+.docs-crumb:focus-visible,
+.docs-folder:focus-visible,
+.docs-link:focus-visible {
+  outline: 3px solid var(--gold-hi);
+  outline-offset: 2px;
+}
+
+.docs-folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 12px;
-  margin: 0 0 22px;
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-folder {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  color: var(--cream);
+  background: var(--wood-dk);
+  border: 3px solid #000000;
+  box-shadow: inset 0 -3px 0 var(--wood), 5px 5px 0 rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.docs-folder:hover {
+  background: #22150e;
+}
+
+.docs-folder .docs-folder-icon {
+  grid-row: 1 / 3;
+  width: 32px;
+  height: 23px;
+  margin-top: 6px;
+  transition: transform 120ms steps(2, end);
+}
+
+.docs-folder:hover .docs-folder-icon {
+  transform: translateY(-2px);
+}
+
+.docs-folder-name {
+  overflow: hidden;
   font-family: "Pixelify Sans", ui-monospace, monospace;
   font-weight: 600;
-  font-size: 20px;
+  font-size: 17px;
   color: var(--parchment);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.docs-group-count {
-  padding: 1px 8px;
+.docs-folder-count {
   font-size: 13px;
+  color: var(--muted);
+}
+
+.docs-link {
+  padding: 0;
+  font: inherit;
   color: var(--gold-hi);
-  box-shadow: inset 0 0 0 2px rgba(240, 196, 106, 0.35);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
 .docs-folder-icon {
@@ -376,6 +470,16 @@
 
   .docs-head h1 {
     font-size: 28px;
+  }
+
+  .docs-folders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .docs-folder {
+    column-gap: 10px;
+    padding: 12px;
   }
 
   .docs-shelf {

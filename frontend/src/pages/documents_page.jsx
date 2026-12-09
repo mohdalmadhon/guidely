@@ -1,10 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { downloadUrl, listDocuments, readDocument } from "../api/documents";
+import { useSearchParams } from "react-router-dom";
+import { downloadUrl, listLibrary, readDocument } from "../api/documents";
 import { PixelBook } from "../components/pixel_book";
 import "../styles/documents.css";
 
 function formatSize(bytes) {
   return bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`;
+}
+
+function parentOf(path) {
+  const cut = path.lastIndexOf("/");
+  return cut >= 0 ? path.slice(0, cut) : "";
+}
+
+function plural(count, word) {
+  return `${count} ${word}${count === 1 ? "" : "s"}`;
 }
 
 function formatDate(iso) {
@@ -70,15 +80,20 @@ export function DocumentsPage() {
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
   const [reading, setReading] = useState(null);
+  const [folders, setFolders] = useState([]);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const current = searchParams.get("folder") ?? "";
   const dialog = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const list = await listDocuments();
+        const library = await listLibrary();
         if (cancelled) return;
+        const list = library.documents;
         setDocs(list);
+        setFolders(library.folders);
         setStatus("ready");
         const loaded = await Promise.all(
           list.map(async (doc) => [doc.name, await readDocument(doc.name).catch(() => null)]),
@@ -106,22 +121,11 @@ export function DocumentsPage() {
     });
   }, [docs, texts, needle]);
 
-  const groups = useMemo(() => {
-    if (needle) return [{ key: "results", label: "", items: results }];
-    const byFolder = new Map();
-    for (const item of results) {
-      const folder = item.doc.folder;
-      if (!byFolder.has(folder)) byFolder.set(folder, []);
-      byFolder.get(folder).push(item);
-    }
-    const keys = [...byFolder.keys()].sort((x, y) => (x === "" ? -1 : y === "" ? 1 : x.localeCompare(y)));
-    const label = (folder) => (folder ? folder.split("/").join(" / ") : "Library");
-    return keys.map((folder) => ({
-      key: folder || "root",
-      label: keys.length > 1 || folder ? label(folder) : "",
-      items: byFolder.get(folder),
-    }));
-  }, [results, needle]);
+  const openFolder = (path) => setSearchParams(path ? { folder: path } : {});
+  const missing = status === "ready" && current !== "" && !folders.some((folder) => folder.path === current);
+  const children = folders.filter((folder) => parentOf(folder.path) === current);
+  const crumbs = current ? current.split("/").map((part, i, all) => ({ part, path: all.slice(0, i + 1).join("/") })) : [];
+  const shelf = needle ? results : results.filter(({ doc }) => doc.folder === current);
 
   const openBook = async (doc) => {
     setReading({ doc, text: texts[doc.name] ?? null, error: "" });
@@ -184,41 +188,85 @@ export function DocumentsPage() {
                   : `${results.length} of ${docs.length} ${docs.length === 1 ? "book matches" : "books match"} “${query.trim()}”.`}
               </p>
             )}
-            {groups.map((group) => (
-              <section key={group.key} className="docs-group" aria-label={group.label}>
-                {group.label && (
-                  <h2 className="docs-group-title">
-                    <span className="docs-folder-icon" aria-hidden="true" />
-                    {group.label}
-                    <span className="docs-group-count">{group.items.length}</span>
-                  </h2>
-                )}
-                <ul className="docs-shelf">
-                  {group.items.map(({ doc, snippet }) => (
-                    <li key={doc.name} className="docs-item">
-                      <button type="button" className="docs-book" onClick={() => openBook(doc)}>
-                        <PixelBook name={doc.name} />
-                        <span className="docs-title">{titleOf(doc.file)}</span>
-                        {needle && doc.folder && <span className="docs-path">{doc.folder.split("/").join(" / ")}</span>}
-                        <span className="docs-meta">
-                          {typeOf(doc.file)}, {formatSize(doc.size)}, {formatDate(doc.updatedAt)}
-                        </span>
-                      </button>
-                      {snippet && (
-                        <p className="docs-snippet">
-                          {snippet.before}
-                          <mark>{snippet.match}</mark>
-                          {snippet.after}
-                        </p>
-                      )}
-                      <a className="docs-download" href={downloadUrl(doc.name)} download={doc.file}>
-                        Download
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            {!needle && (
+              <nav className="docs-crumbs" aria-label="Folder path">
+                <button
+                  type="button"
+                  className={`docs-crumb ${current === "" ? "is-here" : ""}`}
+                  onClick={() => openFolder("")}
+                  aria-current={current === "" ? "location" : undefined}
+                >
+                  Library
+                </button>
+                {crumbs.map((crumb) => (
+                  <span key={crumb.path} className="docs-crumb-step">
+                    <span className="docs-crumb-sep" aria-hidden="true">/</span>
+                    <button
+                      type="button"
+                      className={`docs-crumb ${crumb.path === current ? "is-here" : ""}`}
+                      onClick={() => openFolder(crumb.path)}
+                      aria-current={crumb.path === current ? "location" : undefined}
+                    >
+                      {crumb.part}
+                    </button>
+                  </span>
+                ))}
+              </nav>
+            )}
+
+            {!needle && missing && (
+              <p className="docs-note">
+                This folder doesn't exist anymore.{" "}
+                <button type="button" className="docs-link" onClick={() => openFolder("")}>
+                  Back to the library
+                </button>
+              </p>
+            )}
+
+            {!needle && !missing && children.length > 0 && (
+              <ul className="docs-folders">
+                {children.map((folder) => (
+                  <li key={folder.path}>
+                    <button type="button" className="docs-folder" onClick={() => openFolder(folder.path)}>
+                      <span className="docs-folder-icon" aria-hidden="true" />
+                      <span className="docs-folder-name">{folder.path.split("/").pop()}</span>
+                      <span className="docs-folder-count">{plural(folder.documents, "book")}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {!needle && !missing && shelf.length === 0 && children.length === 0 && (
+              <p className="docs-note">This folder is empty.</p>
+            )}
+
+            {shelf.length > 0 && !missing && (
+              <ul className="docs-shelf">
+                {shelf.map(({ doc, snippet }) => (
+                  <li key={doc.name} className="docs-item">
+                    <button type="button" className="docs-book" onClick={() => openBook(doc)}>
+                      <PixelBook name={doc.name} />
+                      <span className="docs-title">{titleOf(doc.file)}</span>
+                      {needle && doc.folder && <span className="docs-path">{doc.folder.split("/").join(" / ")}</span>}
+                      <span className="docs-meta">
+                        {typeOf(doc.file)}, {formatSize(doc.size)}, {formatDate(doc.updatedAt)}
+                      </span>
+                    </button>
+                    {snippet && (
+                      <p className="docs-snippet">
+                        {snippet.before}
+                        <mark>{snippet.match}</mark>
+                        {snippet.after}
+                      </p>
+                    )}
+                    <a className="docs-download" href={downloadUrl(doc.name)} download={doc.file}>
+                      Download
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </>
         )}
       </div>
