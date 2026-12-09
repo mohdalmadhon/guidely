@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  getDocument,
   listDocuments,
+  reindex,
   removeDocument,
+  saveDocument,
   uploadDocuments,
 } from "../api/documents";
 import { useConfirm } from "../components/confirm_dialog";
@@ -98,7 +101,7 @@ export function AdminPage() {
       const { added } = await uploadDocuments(chosen);
       await refresh();
       setChosen([]);
-      showToast(`Added ${added.join(", ")}. Re-index so answers can use them.`);
+      showToast(`Added ${added.join(", ")}. Answers can use them now.`);
     } catch (error) {
       showToast(error.message, "error");
     } finally {
@@ -128,7 +131,7 @@ export function AdminPage() {
     try {
       await saveDocument(editing.name, draft);
       await refresh();
-      showToast(`Saved ${editing.name}. Re-index so answers use the new text.`);
+      showToast(`Saved ${editing.name}. Answers use the new text now.`);
       closeEditor();
     } catch (error) {
       showToast(error.message, "error");

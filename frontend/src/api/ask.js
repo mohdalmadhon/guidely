@@ -1,4 +1,5 @@
 const TIMEOUT_MS = 20000;
+const MIN_SCORE = 0.3;
 
 export class AskError extends Error {
   constructor(message, status = 0) {
@@ -43,6 +44,29 @@ function demoAnswer(question) {
   });
 }
 
+function sectionOf(result) {
+  const heading = result.text.split(/\r?\n/).find((line) => /^#{1,6}\s/.test(line.trim()));
+  return heading ? heading.trim().replace(/^#{1,6}\s+/, "") : `Part ${result.chunk_index + 1}`;
+}
+
+function cleanText(text) {
+  return text.replace(/^\s*#{1,6}\s+.*$/m, "").trim() || text.trim();
+}
+
+function toAnswer(results, latency_ms) {
+  const answers = results
+    .filter((result) => result.score >= MIN_SCORE)
+    .map((result) => ({
+      file: result.source,
+      section: sectionOf(result),
+      text: cleanText(result.text),
+      snippet: result.text.replace(/^#{1,6}\s+/gm, "").replace(/\s+/g, " ").trim().slice(0, 220),
+      score: Math.round(result.score * 1000) / 1000,
+    }));
+  if (!answers.length) return { answer: null, sources: [], answers: [], latency_ms };
+  return { answer: answers[0].text, sources: answers, answers, latency_ms };
+}
+
 export async function askQuestion(question) {
   if (new URLSearchParams(window.location.search).has("demo")) {
     return demoAnswer(question);
@@ -51,10 +75,11 @@ export async function askQuestion(question) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const response = await fetch("/api/ask", {
+    const started = performance.now();
+    const response = await fetch("/api/search", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, k: 3 }),
+      body: JSON.stringify({ question }),
       signal: controller.signal,
     });
     const body = await response.json().catch(() => ({}));
@@ -65,7 +90,7 @@ export async function askQuestion(question) {
       const detail = typeof body.detail === "string" ? body.detail : `The server answered with status ${response.status}.`;
       throw new AskError(detail, response.status);
     }
-    return body;
+    return toAnswer(body.results ?? [], Math.round(performance.now() - started));
   } catch (error) {
     if (error instanceof AskError) throw error;
     if (error.name === "AbortError") {

@@ -8,6 +8,8 @@
   --wine-dk: #4a1a22;
   --wine-hi: #a8484f;
 
+  min-height: calc(100vh - 68px);
+  min-height: calc(100dvh - 68px);
   background: #0c0709;
   font-family: system-ui, "Segoe UI", sans-serif;
 }
@@ -18,7 +20,7 @@
 
 .ask-slot-prompt {
   left: calc(var(--s) * 92px);
-  top: calc(var(--s) * 180px);
+  top: calc(var(--s) * 96px);
   width: calc(var(--s) * 176px);
 }
 

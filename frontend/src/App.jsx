@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 
+import './styles/base.css'
 import { ClientHeader } from './components/client_header'
 import { AskPage } from './pages/ask_page'
 import { AdminPage } from './pages/admin_page'

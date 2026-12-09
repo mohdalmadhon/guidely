@@ -26,6 +26,17 @@ class VectorStore:
                     results.append({**chunk, "score": score})
             return results
 
+    def remove(self, source: str) -> None:
+        with self.lock:
+            self._delete(source)
+            self.index.save()
+
+    def has(self, source: str) -> bool:
+        return bool(self.chunks.ids_for_source(source))
+
+    def sources(self) -> list[str]:
+        return self.chunks.sources()
+
     def _delete(self, source: str) -> None:
         ids = self.chunks.ids_for_source(source)
         if ids:

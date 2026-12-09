@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { askQuestion } from "../api/ask";
-import { AnswerPanel } from "../components/answer_panel";
+import { AnswerDialog } from "../components/answer_dialog";
 import { LibraryScene } from "../components/library_scene";
 import { PromptBox } from "../components/prompt_box";
 import "../styles/ask.css";
@@ -67,9 +67,14 @@ export function AskPage() {
 
   const close = () => {
     setStatus("idle");
-    setResult(null);
     setCitedDoc(null);
     setBubble("Anything else?");
+  };
+
+  const askAgain = () => {
+    close();
+    setQuestion("");
+    setTimeout(() => document.getElementById("ask-question")?.focus(), 0);
   };
 
   const handleChange = (value) => {
@@ -89,19 +94,17 @@ export function AskPage() {
             busy={busy}
           />
         </div>
-        {(status === "found" || status === "empty" || status === "error") && (
-          <div className="ask-slot ask-slot-answer">
-            <AnswerPanel
-              status={status}
-              question={asked}
-              result={result}
-              error={error}
-              onRetry={() => submit(asked)}
-              onClose={close}
-            />
-          </div>
-        )}
       </LibraryScene>
+      <AnswerDialog
+        open={status === "found" || status === "empty" || status === "error"}
+        status={status}
+        question={asked}
+        result={result}
+        error={error}
+        onClose={close}
+        onRetry={() => submit(asked)}
+        onAskAgain={askAgain}
+      />
     </main>
   );
 }

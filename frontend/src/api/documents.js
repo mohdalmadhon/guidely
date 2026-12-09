@@ -78,3 +78,22 @@ export async function readDocument(name) {
   }
   return resp.text();
 }
+
+export async function getDocument(name) {
+  const content = await readDocument(name);
+  return { name, content };
+}
+
+export async function saveDocument(name, content) {
+  const result = await request(`/documents/${encodeURIComponent(name)}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content }),
+  });
+  return toDocument(result);
+}
+
+export async function reindex() {
+  const result = await request("/reindex", { method: "POST" });
+  return { ...result, at: new Date(result.at).toISOString() };
+}

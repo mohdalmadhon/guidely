@@ -36,6 +36,9 @@ class ChunkStore:
     def ids_for_source(self, source: str) -> list[int]:
         return [r[0] for r in self.db.execute("SELECT id FROM chunks WHERE source = ?", (source,))]
 
+    def sources(self) -> list[str]:
+        return [r[0] for r in self.db.execute("SELECT DISTINCT source FROM chunks")]
+
     def delete_source(self, source: str) -> None:
         self.db.execute("DELETE FROM chunks WHERE source = ?", (source,))
         self.db.commit()

@@ -41,7 +41,6 @@
 .lib-bubble {
   position: absolute;
   margin: 0;
-  max-width: 260px;
   padding: 8px 12px;
   font-family: "Pixelify Sans", ui-monospace, monospace;
   font-size: 15px;
