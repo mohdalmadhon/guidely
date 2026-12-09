@@ -110,6 +110,182 @@
   white-space: nowrap;
 }
 
+.admin-folders {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.admin-folders-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--wood-dk);
+  border: 3px solid #000000;
+  box-shadow: inset 0 0 0 2px var(--wood-edge);
+}
+
+.admin-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.admin-crumb-step {
+  display: inline-flex;
+  align-items: center;
+}
+
+.admin-crumb-sep {
+  padding: 0 4px;
+  color: var(--muted);
+}
+
+.admin-crumb {
+  padding: 5px 9px;
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-size: 16px;
+  color: var(--cream);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.admin-crumb:hover {
+  color: var(--gold-hi);
+}
+
+.admin-crumb.is-here {
+  color: var(--ink);
+  background: var(--gold);
+  box-shadow: inset 0 2px 0 var(--gold-hi), inset 0 -3px 0 #7a5418;
+  cursor: default;
+}
+
+.admin-crumb:focus-visible {
+  outline: 3px solid var(--gold-hi);
+  outline-offset: 2px;
+}
+
+.admin-folder-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-new-folder {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  background: var(--wood-dk);
+  border: 3px dashed rgba(240, 196, 106, 0.35);
+}
+
+.admin-new-folder label {
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-size: 14px;
+  color: var(--parchment);
+}
+
+.admin-new-folder div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-new-folder input {
+  flex: 1 1 220px;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid #000000;
+}
+
+.admin-new-folder input:focus-visible {
+  outline: 3px solid var(--gold-hi);
+  outline-offset: 2px;
+}
+
+.admin-folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-folder {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  color: var(--cream);
+  background: var(--wood-dk);
+  border: 3px solid #000000;
+  box-shadow: inset 0 -3px 0 var(--wood), 4px 4px 0 rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.admin-folder:hover {
+  background: #22150e;
+}
+
+.admin-folder:hover .admin-folder-icon {
+  transform: translateY(-2px);
+}
+
+.admin-folder:focus-visible {
+  outline: 3px solid var(--gold-hi);
+  outline-offset: 2px;
+}
+
+.admin-folder-icon {
+  position: relative;
+  grid-row: 1 / 3;
+  width: 30px;
+  height: 22px;
+  margin-top: 6px;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px #000000, inset 0 3px 0 var(--gold-hi), inset 0 -4px 0 #7a5418;
+  transition: transform 120ms steps(2, end);
+}
+
+.admin-folder-icon::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -8px;
+  width: 13px;
+  height: 6px;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px #000000, inset 0 2px 0 var(--gold-hi);
+}
+
+.admin-folder-name {
+  overflow: hidden;
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--parchment);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-folder-count {
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .admin-intake {
   display: grid;
   gap: 14px;
@@ -217,15 +393,27 @@
   border-color: var(--gold-hi);
 }
 
-.admin-slot {
-  width: min(320px, 80%);
-  height: 18px;
-  background: #0c0709;
-  box-shadow: 0 0 0 5px var(--gold), 0 0 0 7px #000000, inset 0 5px 6px rgba(0, 0, 0, 0.9);
+.admin-drop-icon {
+  display: block;
+  image-rendering: pixelated;
+  filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.5));
+  transition: transform 160ms steps(2, end);
+}
+
+.admin-drop.is-over .admin-drop-icon {
+  transform: translateY(-6px);
+}
+
+.admin-drop-title {
+  margin: 4px 0 0 !important;
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--parchment) !important;
 }
 
 .admin-drop p {
-  margin: 4px 0 0;
+  margin: 0;
   color: var(--muted);
 }
 
@@ -278,6 +466,18 @@
   background: var(--wood-dk);
   border: 3px solid #000000;
   box-shadow: inset 0 -3px 0 var(--wood);
+}
+
+.admin-doc:hover {
+  background: #22150e;
+}
+
+.admin-type {
+  padding: 3px 7px;
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--gold-hi);
+  box-shadow: inset 0 0 0 2px rgba(240, 196, 106, 0.35);
 }
 
 .admin-spine {
@@ -434,25 +634,32 @@
 }
 
 @media (max-width: 680px) {
+  .admin-page {
+    padding: 28px 16px 48px;
+  }
+
+  .admin-head h1 {
+    font-size: 28px;
+  }
+
   .admin-doc {
-    grid-template-columns: 14px 1fr;
-    row-gap: 8px;
-    padding-bottom: 12px;
+    grid-template-columns: 12px 1fr auto;
+    gap: 6px 12px;
+    padding-right: 10px;
   }
 
-  .admin-status,
+  .admin-type {
+    display: none;
+  }
+
   .admin-doc-actions {
-    grid-column: 2;
-    justify-self: start;
-  }
-
-  .admin-doc-text {
-    padding-bottom: 0;
+    align-self: center;
   }
 
   .admin-filter {
     flex-direction: column;
     align-items: stretch;
+    gap: 6px;
   }
 
   .admin-filter input {

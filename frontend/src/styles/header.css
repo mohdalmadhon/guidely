@@ -2,7 +2,7 @@
   --header-bg: #1f130c;
   --header-edge: #4a2b1a;
   --header-text: #efe2c2;
-  --header-muted: #a8957a;
+  --header-muted: #c9b48e;
   --header-gold: #c8923a;
   --header-gold-hi: #f0c46a;
   --header-gold-dk: #7a5418;
@@ -19,7 +19,10 @@
   margin: 0;
   background-color: var(--header-bg);
   border-bottom: 4px solid #000000;
-  box-shadow: inset 0 -4px 0 var(--header-edge);
+  box-shadow:
+    inset 0 -4px 0 var(--header-edge),
+    inset 0 2px 0 rgba(240, 196, 106, 0.12),
+    0 6px 0 rgba(0, 0, 0, 0.35);
   font-family: "Pixelify Sans", ui-monospace, monospace;
 }
 
@@ -57,6 +60,7 @@
 
 .client-header .header-btn:hover {
   color: var(--header-text);
+  box-shadow: inset 0 -3px 0 var(--header-gold);
 }
 
 .client-header .header-btn[aria-current="page"] {

@@ -1,0 +1,115 @@
+# Support Runbook: Priorities, Response Targets and Escalation
+
+## About this runbook
+
+This runbook is for the Support and Support Engineering teams. It explains how to prioritize tickets, which response targets to meet and when to escalate. The Head of Support owns it and reviews it every quarter.
+
+Owner: Head of Support
+Last updated: 14 November 2026
+
+## Support hours and coverage
+
+Support works in three shifts, Monday to Friday:
+- APAC shift: 00:00 to 08:00 UTC
+- EMEA shift: 08:00 to 16:00 UTC
+- Americas shift: 16:00 to 24:00 UTC
+
+Business hours are 08:00 to 20:00 UTC, Monday to Friday. Coverage depends on the customer's plan:
+- Free and Team: business hours only.
+- Business: 24 hours a day, Monday to Friday.
+- Enterprise: 24/7.
+
+At weekends, the on-call Support Engineer handles P1 incidents for all customers and all tickets from Enterprise customers.
+
+## Ticket priorities
+
+Set a priority on every ticket when you triage it.
+
+- P1 Critical: Fennec Boards is down or unusable for many customers, or customer data has been lost or exposed. Any outage that affects an Enterprise workspace is also P1.
+- P2 High: A major feature is broken for a customer and there is no workaround. Examples: nobody in a workspace can sign in, or sync is failing for a whole team.
+- P3 Normal: A problem that has a workaround, a question about how to use the product, or a billing question.
+- P4 Low: Feature requests, feedback and general questions that don't block the customer.
+
+If you are unsure between two priorities, choose the higher one. You can lower it later.
+
+## Response and resolution targets
+
+Targets by priority:
+- P1: first response within 15 minutes, updates every 30 minutes, resolution target of 4 hours.
+- P2: first response within 1 hour, updates every 2 hours, resolution target of 1 business day.
+- P3: first response within 8 business hours, updates every business day, resolution target of 3 business days.
+- P4: first response within 2 business days, no resolution target.
+
+Targets by plan, which match what the Customer FAQ promises customers:
+- Free: first response within 2 business days.
+- Team: first response within 8 business hours.
+- Business: first response within 4 hours.
+- Enterprise: first response within 1 hour for P1 and P2, and within 4 hours for P3 and P4.
+
+Always meet whichever target is faster, the priority target or the plan target. For example, a P3 ticket from a Business customer needs a first response within 4 hours, not 8 business hours.
+
+Target clocks run only during the customer's coverage hours, except for P1, which runs 24/7.
+
+## Triage checklist
+
+For every new ticket:
+1. Check the status page and #incidents for a known incident. If the ticket is about an ongoing incident, link it to the incident and reply with the incident macro.
+2. Look up the customer's plan in the admin console.
+3. Set the priority using the definitions above.
+4. Tag the product area: billing, login, sync, integrations, mobile or other.
+5. Send a first response within the target, even if you don't have an answer yet. Say what you are doing and when you will next update the customer.
+
+## Escalation path
+
+Support has three tiers:
+- Tier 1, Support Agents: handle all new tickets.
+- Tier 2, Support Engineers: investigate logs, reproduce bugs and fix data problems.
+- Tier 3, Engineering on-call: fix confirmed bugs in the product.
+
+Escalate from Tier 1 to Tier 2 when a ticket needs log or database investigation, when a bug needs to be reproduced, or when half the resolution target has passed without a fix.
+
+Escalate from Tier 2 to Tier 3 for confirmed P1 and P2 bugs. Post in #support-escalations using the escalation template: customer and workspace ID, priority, steps to reproduce, request IDs and what you have already tried. Log P3 and P4 bugs on the Bug Triage board in Fennec Boards instead. Engineering reviews that board every Thursday.
+
+Other escalations:
+- Billing disputes over $500, and refund requests outside the refund policy: send them to the Finance team at billing@fenneclabs.example.
+- Requests to delete or access personal data, and all legal requests: forward them to privacy@fenneclabs.example within 1 working day.
+- Security vulnerability reports from customers: forward them to security@fenneclabs.example immediately and mark the ticket as Restricted.
+- P1 and P2 tickets from Enterprise customers: also tell the customer's dedicated customer success manager.
+
+## Handling P1 incidents
+
+1. Declare the incident by typing /incident in the #incidents Slack channel. This pages the Engineering on-call, who becomes the Incident Commander.
+2. The Support Lead on shift owns all customer communication about the incident.
+3. Post the first status page update within 15 minutes of declaring the incident, then update it at least every 30 minutes until the incident is resolved.
+4. Link every related ticket to the incident and reply with the incident macro.
+5. Hold a post-incident review within 5 business days of the resolution.
+6. Send affected Enterprise customers a written root cause analysis within 10 business days.
+
+## On-call rotation
+
+Support Engineers take turns being on call for one week at a time. Handover happens every Monday at 09:00 UTC.
+
+- Acknowledge a page within 5 minutes.
+- If a page isn't acknowledged within 10 minutes, it goes to the secondary on-call. After 20 minutes, it goes to the Head of Support.
+- On-call engineers receive an allowance of $200 for each on-call week.
+- If you are paged and work during a weekend, you earn time off in lieu (TOIL) hour for hour. Book it in Fennec Hub and use it within 3 months, as the People Policy describes.
+- If your on-call week includes a public holiday, you also get a replacement day off, to be taken within 2 months.
+
+To swap on-call weeks, agree the swap with a colleague and update the on-call schedule at least 48 hours in advance. If you plan annual leave during your on-call week, arrange a swap before your manager approves the leave.
+
+## Writing to customers
+
+- Start from a saved macro, then personalize it. Use the customer's name and refer to their actual problem.
+- Use plain language and explain the next step clearly.
+- Always say when you will next update the customer.
+- Never promise a date for a bug fix or a new feature.
+- Never ask for passwords or full card numbers.
+- Never share internal Slack links, internal ticket notes or other customers' details.
+
+## Pending and closing tickets
+
+Set a ticket to Pending when you are waiting for the customer to reply. The customer gets automatic reminders after 2 and 4 business days. If they still haven't replied after 5 business days, the ticket closes automatically.
+
+If the customer replies within 14 days of the ticket closing, it reopens. After 14 days, a reply creates a new ticket linked to the old one.
+
+When a ticket closes, the customer receives a satisfaction (CSAT) survey. The team target is a CSAT score of 90% or higher.

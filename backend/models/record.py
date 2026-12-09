@@ -7,3 +7,7 @@ class RemoveDocRequest(BaseModel):
 
 class SaveDocRequest(BaseModel):
     content: str
+
+
+class FolderRequest(BaseModel):
+    path: str

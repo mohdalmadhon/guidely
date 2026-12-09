@@ -11,8 +11,13 @@ function formatDate(iso) {
   return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 }
 
+function typeOf(name) {
+  const dot = name.lastIndexOf(".");
+  return dot >= 0 ? name.slice(dot + 1).toUpperCase() : "FILE";
+}
+
 function titleOf(name) {
-  return name.replace(/\.(txt|md)$/i, "");
+  return name.replace(/\.(txt|md|pdf)$/i, "");
 }
 
 function plainText(text) {
@@ -101,6 +106,23 @@ export function DocumentsPage() {
     });
   }, [docs, texts, needle]);
 
+  const groups = useMemo(() => {
+    if (needle) return [{ key: "results", label: "", items: results }];
+    const byFolder = new Map();
+    for (const item of results) {
+      const folder = item.doc.folder;
+      if (!byFolder.has(folder)) byFolder.set(folder, []);
+      byFolder.get(folder).push(item);
+    }
+    const keys = [...byFolder.keys()].sort((x, y) => (x === "" ? -1 : y === "" ? 1 : x.localeCompare(y)));
+    const label = (folder) => (folder ? folder.split("/").join(" / ") : "Library");
+    return keys.map((folder) => ({
+      key: folder || "root",
+      label: keys.length > 1 || folder ? label(folder) : "",
+      items: byFolder.get(folder),
+    }));
+  }, [results, needle]);
+
   const openBook = async (doc) => {
     setReading({ doc, text: texts[doc.name] ?? null, error: "" });
     dialog.current?.showModal();
@@ -162,29 +184,41 @@ export function DocumentsPage() {
                   : `${results.length} of ${docs.length} ${docs.length === 1 ? "book matches" : "books match"} “${query.trim()}”.`}
               </p>
             )}
-            <ul className="docs-shelf">
-              {results.map(({ doc, snippet }) => (
-                <li key={doc.name} className="docs-item">
-                  <button type="button" className="docs-book" onClick={() => openBook(doc)}>
-                    <PixelBook name={doc.name} />
-                    <span className="docs-title">{titleOf(doc.name)}</span>
-                    <span className="docs-meta">
-                      {formatSize(doc.size)}, {formatDate(doc.updatedAt)}
-                    </span>
-                  </button>
-                  {snippet && (
-                    <p className="docs-snippet">
-                      {snippet.before}
-                      <mark>{snippet.match}</mark>
-                      {snippet.after}
-                    </p>
-                  )}
-                  <a className="docs-download" href={downloadUrl(doc.name)} download={doc.name}>
-                    Download
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {groups.map((group) => (
+              <section key={group.key} className="docs-group" aria-label={group.label}>
+                {group.label && (
+                  <h2 className="docs-group-title">
+                    <span className="docs-folder-icon" aria-hidden="true" />
+                    {group.label}
+                    <span className="docs-group-count">{group.items.length}</span>
+                  </h2>
+                )}
+                <ul className="docs-shelf">
+                  {group.items.map(({ doc, snippet }) => (
+                    <li key={doc.name} className="docs-item">
+                      <button type="button" className="docs-book" onClick={() => openBook(doc)}>
+                        <PixelBook name={doc.name} />
+                        <span className="docs-title">{titleOf(doc.file)}</span>
+                        {needle && doc.folder && <span className="docs-path">{doc.folder.split("/").join(" / ")}</span>}
+                        <span className="docs-meta">
+                          {typeOf(doc.file)}, {formatSize(doc.size)}, {formatDate(doc.updatedAt)}
+                        </span>
+                      </button>
+                      {snippet && (
+                        <p className="docs-snippet">
+                          {snippet.before}
+                          <mark>{snippet.match}</mark>
+                          {snippet.after}
+                        </p>
+                      )}
+                      <a className="docs-download" href={downloadUrl(doc.name)} download={doc.file}>
+                        Download
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </>
         )}
       </div>
@@ -203,12 +237,12 @@ export function DocumentsPage() {
             <header>
               <PixelBook name={reading.doc.name} scale={2} />
               <div>
-                <h2 id="docs-reader-title">{titleOf(reading.doc.name)}</h2>
+                <h2 id="docs-reader-title">{titleOf(reading.doc.file)}</h2>
                 <p>
                   {reading.doc.name}, {formatSize(reading.doc.size)}
                 </p>
               </div>
-              <a className="docs-btn" href={downloadUrl(reading.doc.name)} download={reading.doc.name}>
+              <a className="docs-btn" href={downloadUrl(reading.doc.name)} download={reading.doc.file}>
                 Download
               </a>
               <button type="button" className="docs-close" onClick={closeBook} aria-label="Close book">

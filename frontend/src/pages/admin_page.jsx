@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
+  createFolder,
+  deleteFolder,
   getDocument,
-  listDocuments,
+  listLibrary,
   reindex,
   removeDocument,
   saveDocument,
   uploadDocuments,
 } from "../api/documents";
 import { useConfirm } from "../components/confirm_dialog";
+import { PixelBook } from "../components/pixel_book";
 import "../styles/admin.css";
 
 const BANDS = ["#7a2e36", "#3a4a72", "#3a5a48", "#94703a", "#563a72", "#6a5a46", "#2f5a5a", "#8a4a2a"];
@@ -22,6 +26,28 @@ function formatSize(bytes) {
   return bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`;
 }
 
+function plural(count, word) {
+  return `${count} ${word}${count === 1 ? "" : "s"}`;
+}
+
+function typeOf(name) {
+  const dot = name.lastIndexOf(".");
+  return dot >= 0 ? name.slice(dot + 1).toUpperCase() : "FILE";
+}
+
+function parentOf(path) {
+  const cut = path.lastIndexOf("/");
+  return cut >= 0 ? path.slice(0, cut) : "";
+}
+
+function lastPart(path) {
+  return path.split("/").pop();
+}
+
+function folderLabel(path) {
+  return path ? path.split("/").join(" / ") : "the library";
+}
+
 function formatDate(iso) {
   if (!iso) return "never";
   return new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -29,6 +55,12 @@ function formatDate(iso) {
 
 export function AdminPage() {
   const [docs, setDocs] = useState([]);
+  const [folders, setFolders] = useState([]);
+  const [loaded, setLoaded] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const current = searchParams.get("folder") ?? "";
+  const [newFolder, setNewFolder] = useState(null);
+  const [creating, setCreating] = useState(false);
   const [confirm, confirmDialog] = useConfirm();
   const [filter, setFilter] = useState("");
   const [dragging, setDragging] = useState(false);
@@ -46,7 +78,10 @@ export function AdminPage() {
 
   const refresh = async () => {
     try {
-      setDocs(await listDocuments());
+      const library = await listLibrary();
+      setDocs(library.documents);
+      setFolders(library.folders);
+      setLoaded(true);
     } catch (error) {
       showToast(error.message, "error");
     }
@@ -86,8 +121,9 @@ export function AdminPage() {
     if (!sure) return;
     const removed = await removeDocument(name);
     if (removed) {
-      setDocs((current) => current.filter((doc) => doc.name !== name));
+      setDocs((list) => list.filter((doc) => doc.name !== name));
       showToast(`Removed ${name}.`);
+      refresh();
     } else {
       showToast(`Couldn't remove ${name}. Try again.`, "error");
     }
@@ -98,10 +134,10 @@ export function AdminPage() {
     if (!chosen.length) return;
     setUploading(true);
     try {
-      const { added } = await uploadDocuments(chosen);
+      const { added } = await uploadDocuments(chosen, current);
       await refresh();
       setChosen([]);
-      showToast(`Added ${added.join(", ")}. Answers can use them now.`);
+      showToast(`Added ${added.map(lastPart).join(", ")} to ${folderLabel(current)}. Answers can use them now.`);
     } catch (error) {
       showToast(error.message, "error");
     } finally {
@@ -155,7 +191,58 @@ export function AdminPage() {
     }
   };
 
-  const shown = docs.filter((d) => d.name.toLowerCase().includes(filter.trim().toLowerCase()));
+  const openFolder = (path) => {
+    setNewFolder(null);
+    setFilter("");
+    setSearchParams(path ? { folder: path } : {});
+  };
+
+  const submitFolder = async (event) => {
+    event.preventDefault();
+    const name = (newFolder ?? "").trim();
+    if (!name) return;
+    setCreating(true);
+    try {
+      const created = await createFolder(current ? `${current}/${name}` : name);
+      await refresh();
+      setNewFolder(null);
+      showToast(`Created the folder ${folderLabel(created.path)}.`);
+    } catch (error) {
+      showToast(error.message, "error");
+    } finally {
+      setCreating(false);
+    }
+  };
+
+  const removeFolder = async (path) => {
+    const info = folders.find((folder) => folder.path === path);
+    const count = info?.documents ?? 0;
+    const sure = await confirm({
+      title: `Delete the folder ${lastPart(path)}?`,
+      message: count
+        ? `The ${plural(count, "document")} inside it and any folders in it are deleted from the server too. This can't be undone.`
+        : "The folder is empty. Any folders inside it are deleted too.",
+      confirmLabel: "Delete folder",
+      danger: true,
+    });
+    if (!sure) return;
+    try {
+      await deleteFolder(path);
+      if (current === path || current.startsWith(`${path}/`)) openFolder(parentOf(path));
+      await refresh();
+      showToast(`Deleted ${folderLabel(path)}${count ? ` and ${plural(count, "document")}` : ""}.`);
+    } catch (error) {
+      showToast(error.message, "error");
+    }
+  };
+
+  const needle = filter.trim().toLowerCase();
+  const missing = loaded && current !== "" && !folders.some((folder) => folder.path === current);
+  const children = folders.filter((folder) => parentOf(folder.path) === current);
+  const crumbs = current ? current.split("/").map((part, i, all) => ({ part, path: all.slice(0, i + 1).join("/") })) : [];
+  const shown = needle
+    ? docs.filter((d) => d.name.toLowerCase().includes(needle))
+    : docs.filter((d) => d.folder === current);
   const pending = docs.filter((d) => !d.indexed).length;
   const sections = docs.reduce((sum, d) => sum + d.sections, 0);
 
@@ -166,7 +253,7 @@ export function AdminPage() {
           <div>
             <h1>The shelves</h1>
             <p className="admin-ledger">
-              {docs.length} {docs.length === 1 ? "document" : "documents"}, {sections} sections.{" "}
+              {plural(docs.length, "document")}, {plural(sections, "section")}.{" "}
               {pending > 0
                 ? `${pending} waiting to be re-indexed.`
                 : `Everything is indexed${lastIndex ? `, last at ${formatDate(lastIndex)}` : ""}.`}
@@ -183,7 +270,7 @@ export function AdminPage() {
               ref={fileInput}
               className="admin-hidden"
               type="file"
-              accept=".txt,.md"
+              accept=".txt,.md,.pdf"
               multiple
               onChange={(event) => {
                 addFiles(event.target.files);
@@ -193,8 +280,98 @@ export function AdminPage() {
           </div>
         </header>
 
+        <section className="admin-folders" aria-labelledby="admin-folders-title">
+          <div className="admin-folders-head">
+            <nav className="admin-crumbs" aria-label="Folder path">
+              <h2 id="admin-folders-title" className="admin-hidden">Folders</h2>
+              <button
+                type="button"
+                className={`admin-crumb ${current === "" ? "is-here" : ""}`}
+                onClick={() => openFolder("")}
+                aria-current={current === "" ? "location" : undefined}
+              >
+                Library
+              </button>
+              {crumbs.map((crumb) => (
+                <span key={crumb.path} className="admin-crumb-step">
+                  <span className="admin-crumb-sep" aria-hidden="true">/</span>
+                  <button
+                    type="button"
+                    className={`admin-crumb ${crumb.path === current ? "is-here" : ""}`}
+                    onClick={() => openFolder(crumb.path)}
+                    aria-current={crumb.path === current ? "location" : undefined}
+                  >
+                    {crumb.part}
+                  </button>
+                </span>
+              ))}
+            </nav>
+            <div className="admin-folder-actions">
+              {newFolder === null && !missing && (
+                <button className="admin-btn admin-btn-small admin-btn-ghost" type="button" onClick={() => setNewFolder("")}>
+                  New folder
+                </button>
+              )}
+              {current !== "" && !missing && (
+                <button className="admin-btn admin-btn-small admin-btn-danger" type="button" onClick={() => removeFolder(current)}>
+                  Delete this folder
+                </button>
+              )}
+            </div>
+          </div>
+
+          {newFolder !== null && (
+            <form className="admin-new-folder" onSubmit={submitFolder}>
+              <label htmlFor="admin-new-folder">New folder in {folderLabel(current)}</label>
+              <div>
+                <input
+                  id="admin-new-folder"
+                  value={newFolder}
+                  maxLength={60}
+                  placeholder="HR policies"
+                  autoFocus
+                  onChange={(event) => setNewFolder(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") setNewFolder(null);
+                  }}
+                />
+                <button className="admin-btn admin-btn-small" type="submit" disabled={creating || !newFolder.trim()}>
+                  {creating ? "Creating…" : "Create"}
+                </button>
+                <button className="admin-btn admin-btn-small admin-btn-ghost" type="button" onClick={() => setNewFolder(null)}>
+                  Cancel
+                </button>
+              </div>
+            </form>
+          )}
+
+          {missing ? (
+            <p className="admin-empty">
+              This folder doesn't exist anymore.{" "}
+              <button type="button" className="admin-link" onClick={() => openFolder("")}>
+                Back to the library
+              </button>
+            </p>
+          ) : (
+            children.length > 0 && (
+              <ul className="admin-folder-grid">
+                {children.map((folder) => (
+                  <li key={folder.path}>
+                    <button type="button" className="admin-folder" onClick={() => openFolder(folder.path)}>
+                      <span className="admin-folder-icon" aria-hidden="true" />
+                      <span className="admin-folder-name">{lastPart(folder.path)}</span>
+                      <span className="admin-folder-count">{plural(folder.documents, "document")}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )
+          )}
+        </section>
+
+        {!missing && (
         <form className="admin-intake" onSubmit={submitFiles} aria-labelledby="admin-intake-title">
-          <h2 id="admin-intake-title">New documents</h2>
+          <h2 id="admin-intake-title">New documents in {folderLabel(current)}</h2>
           <div
             className={`admin-drop ${dragging ? "is-over" : ""}`}
             onDragEnter={(event) => {
@@ -209,9 +386,10 @@ export function AdminPage() {
               addFiles(event.dataTransfer.files);
             }}
           >
-            <div className="admin-slot" aria-hidden="true" />
+            <PixelBook name="new-documents" scale={3} className="admin-drop-icon" />
+            <p className="admin-drop-title">Drop files on the shelf</p>
             <p>
-              Drop .txt or .md files here, or{" "}
+              Drop .txt, .md or .pdf files here, or{" "}
               <button type="button" className="admin-link" onClick={() => fileInput.current?.click()}>
                 choose files
               </button>
@@ -266,9 +444,10 @@ export function AdminPage() {
             </div>
           </footer>
         </form>
+        )}
 
         <div className="admin-filter">
-          <label htmlFor="admin-search">Find a document</label>
+          <label htmlFor="admin-search">Find a document in any folder</label>
           <input
             id="admin-search"
             type="search"
@@ -278,22 +457,26 @@ export function AdminPage() {
           />
         </div>
 
-        {docs.length === 0 ? (
-          <p className="admin-empty">The shelves are empty. Add your first document above.</p>
-        ) : shown.length === 0 ? (
+        {missing ? null : needle && shown.length === 0 ? (
           <p className="admin-empty">No document matches “{filter}”.</p>
+        ) : shown.length === 0 ? (
+          <p className="admin-empty">
+            {docs.length === 0
+              ? "The shelves are empty. Add your first document above."
+              : `No documents in ${folderLabel(current)} yet.`}
+          </p>
         ) : (
           <ul className="admin-list">
             {shown.map((doc) => (
               <li key={doc.name} className="admin-doc" style={{ "--band": bandFor(doc.name) }}>
                 <span className="admin-spine" aria-hidden="true" />
                 <div className="admin-doc-text">
-                  <p className="admin-doc-name">{doc.name}</p>
+                  <p className="admin-doc-name">{needle ? doc.name : doc.file}</p>
                   <p className="admin-doc-meta">
-                    {doc.sections} sections, {formatSize(doc.size)}, edited {formatDate(doc.updatedAt)}
+                    {plural(doc.sections, "section")}, {formatSize(doc.size)}, edited {formatDate(doc.updatedAt)}
                   </p>
                 </div>
-                
+                <span className="admin-type">{typeOf(doc.name)}</span>
                 <div className="admin-doc-actions">
                   <button
                     className="admin-btn admin-btn-small admin-btn-danger"

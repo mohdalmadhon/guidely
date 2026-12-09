@@ -99,6 +99,54 @@
   color: var(--parchment);
 }
 
+.docs-group + .docs-group {
+  margin-top: 44px;
+}
+
+.docs-group-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--parchment);
+}
+
+.docs-group-count {
+  padding: 1px 8px;
+  font-size: 13px;
+  color: var(--gold-hi);
+  box-shadow: inset 0 0 0 2px rgba(240, 196, 106, 0.35);
+}
+
+.docs-folder-icon {
+  position: relative;
+  width: 24px;
+  height: 17px;
+  margin-top: 5px;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px #000000, inset 0 3px 0 var(--gold-hi), inset 0 -3px 0 #7a5418;
+}
+
+.docs-folder-icon::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -7px;
+  width: 10px;
+  height: 5px;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px #000000;
+}
+
+.docs-path {
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--gold-hi);
+}
+
 .docs-shelf {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -196,7 +244,7 @@
 
 .docs-download,
 .docs-btn {
-  padding: 7px 14px;
+  padding: 6px 12px;
   font-family: "Pixelify Sans", ui-monospace, monospace;
   font-weight: 600;
   font-size: 15px;
@@ -319,6 +367,39 @@
 
 .docs-pages ul {
   padding-left: 20px;
+}
+
+@media (max-width: 560px) {
+  .docs-page {
+    padding: 28px 16px 48px;
+  }
+
+  .docs-head h1 {
+    font-size: 28px;
+  }
+
+  .docs-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+
+  .docs-book .pixel-book {
+    width: 80px;
+    height: 96px;
+  }
+
+  .docs-title {
+    font-size: 15px;
+  }
+
+  .docs-meta {
+    font-size: 12px;
+  }
+
+  .docs-download {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
 }
 
 @media (max-width: 760px) {

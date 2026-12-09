@@ -19,9 +19,15 @@ async function request(path, options = {}) {
   return result;
 }
 
+function encodePath(path) {
+  return path.split("/").map(encodeURIComponent).join("/");
+}
+
 function toDocument(info) {
   return {
     name: info.file,
+    file: info.name ?? info.file.split("/").pop(),
+    folder: info.folder ?? "",
     size: info.bytes,
     sections: info.sections ?? 1,
     updatedAt: new Date(info.updated).toISOString(),
@@ -29,14 +35,36 @@ function toDocument(info) {
   };
 }
 
-export async function listDocuments() {
+export async function listLibrary() {
   const result = await request("/documents");
-  return result.documents.map(toDocument);
+  return { documents: result.documents.map(toDocument), folders: result.folders ?? [] };
 }
 
-export async function uploadDocuments(files) {
+export async function listDocuments() {
+  const { documents } = await listLibrary();
+  return documents;
+}
+
+export async function createFolder(path) {
+  return request("/folders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ path }),
+  });
+}
+
+export async function deleteFolder(path) {
+  return request("/folders", {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ path }),
+  });
+}
+
+export async function uploadDocuments(files, folder = "") {
   const data = new FormData();
   for (const file of files) data.append("files", file);
+  data.append("folder", folder);
   const result = await request("/documents", { method: "POST", body: data });
   return { added: result.uploaded, replaced: [], rejected: [] };
 }
@@ -60,13 +88,13 @@ export async function removeDocument(name) {
 }
 
 export function downloadUrl(name) {
-  return `/api/documents/${encodeURIComponent(name)}?download=true`;
+  return `/api/documents/${encodePath(name)}?download=true`;
 }
 
 export async function readDocument(name) {
   let resp;
   try {
-    resp = await fetch(`/api/documents/${encodeURIComponent(name)}`);
+    resp = await fetch(`/api/documents/${encodePath(name)}`);
   } catch {
     throw new DocumentError(BACKEND_DOWN);
   }
@@ -85,7 +113,7 @@ export async function getDocument(name) {
 }
 
 export async function saveDocument(name, content) {
-  const result = await request(`/documents/${encodeURIComponent(name)}`, {
+  const result = await request(`/documents/${encodePath(name)}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ content }),

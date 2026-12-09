@@ -84,8 +84,10 @@
   }
 
   .lib-bubble {
+    max-width: 180px;
     font-size: 12px;
     padding: 5px 8px;
+    white-space: normal;
   }
 }
 

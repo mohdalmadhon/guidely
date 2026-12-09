@@ -1,8 +1,26 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
-from backend.routes.documents import docsRoute
+
+from backend.routes.documents import docsRoute, sync_index
 from backend.routes.search import searchRouter
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    print("Checking that every document is embedded...")
+    report = sync_index()
+    print(
+        f"Embedded {len(report['indexed'])} new documents, "
+        f"removed {len(report['removed'])} deleted ones, "
+        f"{report['total']} documents ready."
+    )
+    for name in report["failed"]:
+        print(f"Could not embed {name}")
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 
 app.include_router(docsRoute, prefix="/api")
 app.include_router(searchRouter, prefix="/api")

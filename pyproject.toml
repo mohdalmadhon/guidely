@@ -16,6 +16,7 @@ dependencies = [
     "langchain-openai>=1.8.8",
     "langchain-text-splitters>=1.2.0",
     "longchain>=0.4.2",
+    "pypdf>=7.3.1",
     "python-multipart>=0.0.34",
     "sentence-transformers>=6.3.0",
 ]

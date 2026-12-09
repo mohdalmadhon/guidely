@@ -13,6 +13,10 @@ function answersFrom(result) {
   }));
 }
 
+function prettyPath(path) {
+  return path.split("/").join(" / ");
+}
+
 function matchLabel(score) {
   if (score == null) return null;
   return `${Math.round(score * 100)}% match`;
@@ -61,7 +65,7 @@ export function AnswerDialog({ open, status, question, result, error, onClose, o
       <div className="answer-frame">
         <header className="answer-head">
           <p className="answer-kicker">
-            {status === "found" && main && `From ${main.file}`}
+            {status === "found" && main && `Found in ${prettyPath(main.file)}`}
             {status === "empty" && "Nothing on the shelves"}
             {status === "error" && "The search didn't go through"}
           </p>
@@ -107,7 +111,7 @@ export function AnswerDialog({ open, status, question, result, error, onClose, o
                       {others.map(({ answer, i }) => (
                         <li key={`${answer.file}-${i}`} className="answer-card">
                           <div className="answer-card-head">
-                            <span className="answer-card-file">{answer.file}</span>
+                            <span className="answer-card-file">{prettyPath(answer.file)}</span>
                             <span className="answer-card-section">{answer.section}</span>
                             {matchLabel(answer.score) && <span className="answer-card-score">{matchLabel(answer.score)}</span>}
                           </div>

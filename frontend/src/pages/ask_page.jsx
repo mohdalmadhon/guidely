@@ -1,5 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { askQuestion } from "../api/ask";
+import { listDocuments } from "../api/documents";
 import { AnswerDialog } from "../components/answer_dialog";
 import { LibraryScene } from "../components/library_scene";
 import { PromptBox } from "../components/prompt_box";
@@ -17,7 +18,15 @@ export function AskPage() {
   const [error, setError] = useState("");
   const [citedDoc, setCitedDoc] = useState(null);
   const [bubble, setBubble] = useState("Ask me anything. I know every shelf.");
+  const [lastOutcome, setLastOutcome] = useState(null);
+  const [shelfCount, setShelfCount] = useState(null);
   const requestId = useRef(0);
+
+  useEffect(() => {
+    listDocuments()
+      .then((docs) => setShelfCount(docs.length))
+      .catch(() => setShelfCount(null));
+  }, []);
 
   const busy = status === "searching";
   const sceneState = status === "searching" ? "searching" : status === "found" ? "found" : "idle";
@@ -35,6 +44,7 @@ export function AskPage() {
     const id = ++requestId.current;
     setAsked(trimmed);
     setResult(null);
+    setLastOutcome(null);
     setError("");
     setCitedDoc(null);
     setStatus("searching");
@@ -52,9 +62,11 @@ export function AskPage() {
         setResult(data);
         setCitedDoc(file);
         setStatus("found");
-        setBubble(`Found it in ${file}.`);
+        setLastOutcome("found");
+        setBubble(`Found it in ${file.split("/").pop()}.`);
       } else {
         setStatus("empty");
+        setLastOutcome("empty");
         setBubble("I couldn't find that in any book.");
       }
     } catch (err) {
@@ -69,6 +81,11 @@ export function AskPage() {
     setStatus("idle");
     setCitedDoc(null);
     setBubble("Anything else?");
+  };
+
+  const reopen = () => {
+    if (lastOutcome === "found" && result?.sources?.length) setCitedDoc(result.sources[0].file);
+    setStatus(lastOutcome);
   };
 
   const askAgain = () => {
@@ -92,6 +109,8 @@ export function AskPage() {
             onSubmit={() => submit()}
             onFocusChange={setFocused}
             busy={busy}
+            note={shelfCount === null ? "" : `${shelfCount} ${shelfCount === 1 ? "document" : "documents"} on the shelves`}
+            onReopen={status === "idle" && lastOutcome ? reopen : undefined}
           />
         </div>
       </LibraryScene>

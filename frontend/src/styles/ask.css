@@ -19,9 +19,9 @@
 }
 
 .ask-slot-prompt {
-  left: calc(var(--s) * 92px);
-  top: calc(var(--s) * 96px);
-  width: calc(var(--s) * 176px);
+  left: calc(var(--s) * 84px);
+  top: calc(var(--s) * 54px);
+  width: calc(var(--s) * 192px);
 }
 
 .ask-slot-answer {
@@ -32,50 +32,157 @@
 
 .ask-prompt {
   position: relative;
-  display: flex;
+  display: grid;
   gap: 10px;
-  padding: 10px;
-  background: var(--parchment);
+  padding: 14px 16px 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 38%),
+    var(--parchment);
   border: 4px solid #000000;
-  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+  box-shadow:
+    inset 0 0 0 3px var(--parchment-2),
+    inset 0 -6px 0 rgba(94, 74, 58, 0.18),
+    8px 8px 0 rgba(0, 0, 0, 0.55),
+    0 0 48px rgba(240, 196, 106, 0.2);
+}
+
+.ask-prompt::before,
+.ask-prompt::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 12px;
+  height: 12px;
+  background: #e0b04a;
+  box-shadow: 0 0 0 4px #000000, inset 0 2px 0 #f6d27a;
+}
+
+.ask-prompt::before {
+  left: -10px;
+}
+
+.ask-prompt::after {
+  right: -10px;
+}
+
+.ask-prompt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
 }
 
 .ask-prompt label {
-  position: absolute;
-  top: -28px;
-  left: -4px;
-  padding: 3px 10px;
   font-family: "Pixelify Sans", ui-monospace, monospace;
-  font-size: 14px;
-  color: var(--parchment);
-  background: #000000;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.ask-note {
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-size: 13px;
+  color: var(--ink-soft);
 }
 
 .ask-prompt textarea {
-  flex: 1;
-  min-width: 0;
-  height: 52px;
-  padding: 8px 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
   font: inherit;
-  font-size: 16px;
-  line-height: 1.35;
+  font-size: 17px;
+  line-height: 1.4;
   color: var(--ink);
   background: var(--paper);
   border: 3px solid var(--parchment-2);
+  box-shadow: inset 0 3px 0 rgba(94, 74, 58, 0.12);
   resize: none;
 }
 
 .ask-prompt textarea:focus-visible {
   outline: 3px solid #f0c46a;
   outline-offset: 1px;
+  border-color: #c8923a;
 }
 
 .ask-prompt textarea:disabled {
   color: var(--ink-soft);
 }
 
+.ask-prompt textarea::placeholder {
+  color: #9a8466;
+}
+
+.ask-progress {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  height: 6px;
+  overflow: hidden;
+  background: var(--parchment-2);
+  box-shadow: inset 0 0 0 1px rgba(36, 24, 18, 0.25);
+  visibility: hidden;
+}
+
+.ask-prompt.is-busy .ask-progress {
+  visibility: visible;
+}
+
+.ask-progress span {
+  display: block;
+  width: 30%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--wine) 0 6px, var(--wine-hi) 6px 12px);
+  animation: ask-progress 1.4s steps(14, end) infinite;
+}
+
+@keyframes ask-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+
+.ask-prompt-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.ask-hint {
+  flex: 1 1 200px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.ask-reopen {
+  padding: 0;
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-size: 14px;
+  color: var(--wine);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid rgba(122, 46, 54, 0.4);
+  cursor: pointer;
+}
+
+.ask-reopen:hover {
+  border-bottom-color: var(--wine);
+}
+
+.ask-reopen:focus-visible {
+  outline: 3px solid #f0c46a;
+  outline-offset: 2px;
+}
+
 .ask-btn {
-  padding: 0 22px;
+  min-height: 44px;
+  padding: 0 26px;
   font-family: "Pixelify Sans", ui-monospace, monospace;
   font-weight: 600;
   font-size: 18px;
@@ -87,9 +194,12 @@
 }
 
 .ask-btn:disabled {
-  color: #cdbf9f;
-  background: #5e5048;
-  box-shadow: inset 0 -4px 0 #3e342e;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ask-prompt.is-busy .ask-btn:disabled {
+  opacity: 0.8;
   cursor: progress;
 }
 
@@ -267,6 +377,12 @@
 }
 
 @media (max-width: 1099px) {
+  .ask-page {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 46px, rgba(0, 0, 0, 0.22) 46px 48px),
+      #2c1b11;
+  }
+
   .ask-slot {
     position: static;
     width: auto;
