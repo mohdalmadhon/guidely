@@ -4,6 +4,9 @@ from pathlib import Path
 from backend.utils.constants import DOCS, ALLOWED_FILE_TYPES
 from backend.utils.read_files import free_name
 from backend.models.record import RemoveDocRequest
+from backend.RAG.chunking import split_chunks
+from backend.models.embedding import embedding_model
+from backend.store.vectors import vector_store
 
 docsRoute = APIRouter()
 
@@ -25,6 +28,13 @@ async def uploadDocument(files: list[UploadFile]):
         (folder / name).write_bytes(content)
         saved.append(name)
 
+    ## chunks the text
+    chunks = split_chunks(content.decode("utf-8", errors="ingore"))
+    vectors = embedding_model.embed_documents(chunks)
+    vector_store.add(chunks, vectors, file.filename)
+    
+    print(f"first vector: ", vectors[0])
+    
     return {
         "message": "files saved successfully",
         "uploaded": saved,

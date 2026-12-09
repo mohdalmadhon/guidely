@@ -1,0 +1,94 @@
+# New Employee Onboarding Guide: Your First Week at Fennec Labs
+
+## Welcome to Fennec Labs
+
+Welcome! Fennec Labs makes Fennec Boards, a task-board app that helps teams plan and track their work. We are about 140 people, working in offices and remotely.
+
+This guide walks you through what happens before your first day and during your first week. Three groups of people support you: your manager, who sets your goals and priorities; your buddy, who helps you learn how things work; and the People Team, who handle contracts, pay and leave.
+
+Owner: People Team
+Last updated: 10 November 2026
+
+## Before your first day
+
+Documents: Sign your contract using the e-signature link in your offer email. Then upload your ID documents to Fennec Hub at least 5 working days before your start date.
+
+Laptop: Choose a macOS or Windows laptop in your pre-start form. IT ships it to your home address 3 to 5 working days before your start date. If you work from an office, you can collect it from reception on your first day instead. If your laptop hasn't arrived 2 working days before you start, email it-help@fenneclabs.example.
+
+Welcome email: 3 working days before you start, you receive a welcome email at your personal address. It contains your company email address, a temporary password and your day one schedule. The temporary password works for 7 days, and you replace it with your own password on your first day.
+
+## Your first day
+
+Work through this checklist on your first day:
+
+1. Join the welcome call with the People Team at 09:30 your local time. The invitation is in your welcome email.
+2. Turn on your laptop, connect to Wi-Fi and sign in with your company email address and temporary password.
+3. Create your own password. It must be at least 14 characters long (see the Security Policy).
+4. Set up two-factor authentication with an authenticator app on your phone. If you will work with production systems or customer data, IT also gives you two hardware security keys during your first week.
+5. Open the Self Service app and install the required apps: Slack, the password manager and the VPN.
+6. Join these Slack channels: #general, #announcements, #ask-people, #it-help, #product-help and your team's channel.
+7. Meet your buddy, who will message you on Slack in the morning.
+
+Lunch on your first day is on us. Office teams go out together, and remote employees can expense up to $25.
+
+## Accounts and tools
+
+- Google Workspace: email, calendar and shared documents.
+- Slack: day-to-day chat with your team and the rest of the company.
+- Fennec Hub: our internal portal. Use it to request time off, submit expenses, view payslips, open IT tickets and find the holiday calendar.
+- Fennec Boards: our own product. Every team at Fennec Labs plans its work in Fennec Boards, so you will learn it quickly.
+- Password manager: where you store every work password.
+- VPN: required whenever you use public or shared Wi-Fi.
+- GitHub: engineers only. Request access through an IT ticket after your first day.
+- Support desk: the Support team's ticketing tool. Support team members get access on day one.
+
+If you are missing access to a tool, open an IT ticket in Fennec Hub under IT Help > Access request. Most requests are handled within 1 working day.
+
+## Your first week
+
+- Day 1: Setup, the welcome call and meeting your buddy.
+- Day 2: Fennec Boards 101, a 2-hour product training session. It runs every Tuesday at 10:00 UTC. If you don't start on a Monday, join the next session.
+- Day 3: Team introductions, then an afternoon shadowing a teammate.
+- Day 4: Security awareness training, a 45-minute online course in Fennec Hub under Learning. It is mandatory and must be completed within your first 5 working days. At the end, you confirm that you have read the Security Policy.
+- Day 5: Your first one-to-one meeting with your manager, where you agree on your 30-, 60- and 90-day goals.
+
+## Your buddy
+
+Your buddy is an experienced colleague, usually from a different team, who helps you settle in. Your buddy is assigned before your first day.
+
+- During your first week, you and your buddy have a 15-minute chat every day.
+- For the rest of your first month, you meet once a week.
+
+Ask your buddy anything: how things are done, who to talk to, or what an acronym means. Your buddy is not your manager, so take questions about your goals and performance to your manager.
+
+## Probation and check-ins
+
+Everyone starts with a 3-month probation period. During probation, you and your manager have check-ins at 30, 60 and 90 days to talk about how things are going. Your final probation review takes place in week 12.
+
+During probation, the notice period on either side is 2 weeks. After probation, the notice period in your contract applies. You build up annual leave from your first day and can take it during probation.
+
+## Pay and expenses
+
+You are paid on the last working day of every month. Payslips are in Fennec Hub under Pay. Enter your bank details in Fennec Hub before the 15th of your first month to be paid in that month's payroll.
+
+Submit expenses in Fennec Hub under Expenses within 30 days of the purchase, and attach the receipt. Approved expenses are paid with your next salary.
+
+You also get a one-time home office allowance of $300. Claim it within your first 90 days. The People Policy has the details.
+
+## Who to ask
+
+- Leave, pay or contracts: #ask-people or people@fenneclabs.example
+- Laptop, accounts or access: #it-help or it-help@fenneclabs.example
+- Security concerns or phishing: #security-incidents
+- Questions about Fennec Boards: #product-help
+- Anything else: your buddy or your manager
+
+## First-week checklist
+
+- [ ] Sign your contract and upload your documents before your start date
+- [ ] Set up your laptop, new password and 2FA on day one
+- [ ] Install Slack, the password manager and the VPN
+- [ ] Join the core Slack channels
+- [ ] Attend Fennec Boards 101
+- [ ] Complete security awareness training within 5 working days
+- [ ] Agree on 30-, 60- and 90-day goals with your manager
