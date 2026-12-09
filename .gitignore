@@ -12,6 +12,16 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+build/
+.eggs/
+*.egg
+wheels/
+__pypackages__/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
 
 backend/data/index/
 backend/data/embedding_cache.json
