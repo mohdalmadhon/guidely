@@ -1,3 +1,5 @@
+import { authHeaders, sessionEnded } from "./auth";
+
 export class DocumentError extends Error { }
 
 const BACKEND_DOWN = "Can't reach the backend. Check that uvicorn is running on port 8000.";
@@ -12,6 +14,7 @@ async function request(path, options = {}) {
 
   const result = await resp.json().catch(() => null);
   if (!resp.ok) {
+    if (resp.status === 401) sessionEnded();
     if (typeof result?.detail === "string") throw new DocumentError(result.detail);
     if ([502, 503, 504].includes(resp.status)) throw new DocumentError(BACKEND_DOWN);
     throw new DocumentError(`The server answered with an error (${resp.status}).`);
@@ -48,7 +51,7 @@ export async function listDocuments() {
 export async function createFolder(path) {
   return request("/folders", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: authHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify({ path }),
   });
 }
@@ -56,7 +59,7 @@ export async function createFolder(path) {
 export async function deleteFolder(path) {
   return request("/folders", {
     method: "DELETE",
-    headers: { "Content-Type": "application/json" },
+    headers: authHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify({ path }),
   });
 }
@@ -65,7 +68,7 @@ export async function uploadDocuments(files, folder = "") {
   const data = new FormData();
   for (const file of files) data.append("files", file);
   data.append("folder", folder);
-  const result = await request("/documents", { method: "POST", body: data });
+  const result = await request("/documents", { method: "POST", headers: authHeaders(), body: data });
   return { added: result.uploaded, replaced: [], rejected: [] };
 }
 
@@ -73,10 +76,11 @@ export async function removeDocument(name) {
   try {
     const resp = await fetch("/api/documents", {
       method: "delete",
-      headers: { "Content-Type": "application/json" },
+      headers: authHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify({ name }),
     })
 
+    if (resp.status === 401) sessionEnded();
     if (!resp.ok) {
       return false
     }
@@ -115,13 +119,13 @@ export async function getDocument(name) {
 export async function saveDocument(name, content) {
   const result = await request(`/documents/${encodePath(name)}`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json" },
+    headers: authHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify({ content }),
   });
   return toDocument(result);
 }
 
 export async function reindex() {
-  const result = await request("/reindex", { method: "POST" });
+  const result = await request("/reindex", { method: "POST", headers: authHeaders() });
   return { ...result, at: new Date(result.at).toISOString() };
 }

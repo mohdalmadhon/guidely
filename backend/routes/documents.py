@@ -3,18 +3,20 @@ import shutil
 import time
 from pathlib import Path
 
-from fastapi import APIRouter, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, PlainTextResponse
 
 from backend.models.embedding import embedding_model
 from backend.models.record import FolderRequest, RemoveDocRequest, SaveDocRequest
 from backend.RAG.chunking import split_chunks
 from backend.store.vectors import vector_store
+from backend.utils.auth import require_admin
 from backend.utils.constants import ALLOWED_FILE_TYPES, DOCS
 from backend.utils.extract import ExtractError, document_text, is_pdf, pdf_text
 from backend.utils.read_files import free_name
 
 docsRoute = APIRouter()
+adminRoute = APIRouter(dependencies=[Depends(require_admin)])
 
 MAX_BYTES = 1_000_000
 MAX_PDF_BYTES = 10_000_000
@@ -166,7 +168,7 @@ def sync_index() -> dict:
     return {"indexed": indexed, "removed": removed, "failed": failed, "total": len(paths)}
 
 
-@docsRoute.post("/documents")
+@adminRoute.post("/documents")
 async def uploadDocument(files: list[UploadFile], folder: str = Form("")):
     target = folder_path(folder)
     checked = []
@@ -219,7 +221,7 @@ def getDocument(name: str, download: bool = False):
     )
 
 
-@docsRoute.put("/documents/{name:path}")
+@adminRoute.put("/documents/{name:path}")
 def saveDocument(name: str, body: SaveDocRequest):
     file = find_document(name)
     if is_pdf(file):
@@ -230,7 +232,7 @@ def saveDocument(name: str, body: SaveDocRequest):
     return document_info(file)
 
 
-@docsRoute.delete("/documents")
+@adminRoute.delete("/documents")
 def deleteDocument(body: RemoveDocRequest):
     file = find_document(body.name)
     source = rel(file)
@@ -239,7 +241,7 @@ def deleteDocument(body: RemoveDocRequest):
     return {"message": f"{source} deleted"}
 
 
-@docsRoute.post("/folders", status_code=201)
+@adminRoute.post("/folders", status_code=201)
 def createFolder(body: FolderRequest):
     clean = clean_folder(body.path)
     if not clean:
@@ -251,7 +253,7 @@ def createFolder(body: FolderRequest):
     return {"path": clean, "documents": 0}
 
 
-@docsRoute.delete("/folders")
+@adminRoute.delete("/folders")
 def deleteFolder(body: FolderRequest):
     clean = clean_folder(body.path)
     if not clean:
@@ -264,7 +266,7 @@ def deleteFolder(body: FolderRequest):
     return {"deleted": clean, "documents": len(files)}
 
 
-@docsRoute.post("/reindex")
+@adminRoute.post("/reindex")
 def reindex():
     started = time.perf_counter()
     paths = document_files()

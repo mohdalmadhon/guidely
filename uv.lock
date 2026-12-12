@@ -665,6 +665,7 @@ dependencies = [
     { name = "langchain-text-splitters" },
     { name = "longchain" },
     { name = "pypdf" },
+    { name = "python-dotenv" },
     { name = "python-multipart" },
     { name = "sentence-transformers" },
 ]
@@ -680,6 +681,7 @@ requires-dist = [
     { name = "langchain-text-splitters", specifier = ">=1.2.0" },
     { name = "longchain", specifier = ">=0.4.2" },
     { name = "pypdf", specifier = ">=7.3.1" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "python-multipart", specifier = ">=0.0.34" },
     { name = "sentence-transformers", specifier = ">=6.3.0" },
 ]

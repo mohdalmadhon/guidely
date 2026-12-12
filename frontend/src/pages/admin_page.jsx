@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { logout } from "../api/auth";
 import {
   createFolder,
   deleteFolder,
@@ -58,6 +59,8 @@ export function AdminPage() {
   const [folders, setFolders] = useState([]);
   const [loaded, setLoaded] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const [leaving, setLeaving] = useState(false);
   const current = searchParams.get("folder") ?? "";
   const [newFolder, setNewFolder] = useState(null);
   const [creating, setCreating] = useState(false);
@@ -260,6 +263,18 @@ export function AdminPage() {
             </p>
           </div>
           <div className="admin-actions">
+            <button
+              className="admin-btn admin-btn-ghost admin-logout"
+              type="button"
+              disabled={leaving}
+              onClick={async () => {
+                setLeaving(true);
+                await logout();
+                navigate("/login", { replace: true });
+              }}
+            >
+              {leaving ? "Logging out…" : "Log out"}
+            </button>
             <button className="admin-btn admin-btn-ghost" type="button" onClick={() => fileInput.current?.click()}>
               Add documents
             </button>
